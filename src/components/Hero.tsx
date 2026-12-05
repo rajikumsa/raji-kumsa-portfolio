@@ -1,28 +1,225 @@
 import { useState, MouseEvent } from 'react';
-import { motion } from 'motion/react';
-import { ArrowUpRight, Github, Linkedin, Mail, Phone, MapPin, Sparkles, Terminal } from 'lucide-react';
-import { PERSONAL_INFO } from '../data';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, FileText } from 'lucide-react';
 
 interface HeroProps {
   onOpenCV: () => void;
   profilePic: string;
 }
 
-export default function Hero({ onOpenCV, profilePic }: HeroProps) {
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+function DevStackIcons({ reducedMotion }: { reducedMotion: boolean }) {
+  const items = [
+    {
+      name: 'C#',
+      delay: 0,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#68217A] to-[#3B0F54] border border-purple-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(104,33,122,0.4)]">
+          <span className="text-white font-extrabold text-base tracking-tight">C#</span>
+        </div>
+      ),
+    },
+    {
+      name: 'ASP.NET Core',
+      delay: 0.08,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#512BD4] to-[#2B147D] border border-indigo-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(81,43,212,0.4)]">
+          <span className="text-white font-bold text-[11px] tracking-tight">.NET</span>
+        </div>
+      ),
+    },
+    {
+      name: 'React',
+      delay: 0.16,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#0b1528] border border-sky-400/30 flex items-center justify-center shadow-[0_6px_18px_rgba(56,189,248,0.2)]">
+          <svg viewBox="0 0 24 24" className="w-7 h-7 text-[#61DAFB]" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+          </svg>
+        </div>
+      ),
+    },
+    {
+      name: 'TypeScript',
+      delay: 0.24,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#3178C6] border border-blue-300/30 flex items-end justify-end p-1.5 shadow-[0_6px_18px_rgba(49,120,198,0.35)]">
+          <span className="text-white font-extrabold text-sm leading-none tracking-tight">TS</span>
+        </div>
+      ),
+    },
+    {
+      name: 'SQL Server / MySQL',
+      delay: 0.32,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1d4ed8] to-[#0f172a] border border-blue-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(37,99,235,0.35)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 text-sky-300" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <ellipse cx="12" cy="5.5" rx="7" ry="2.5" />
+            <path d="M5 5.5v6.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5.5" />
+            <path d="M5 12v6.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V12" />
+          </svg>
+        </div>
+      ),
+    },
+  ];
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {items.map((item, idx) => (
+        <motion.div
+          key={item.name}
+          title={item.name}
+          initial={{ opacity: 0, y: 12 }}
+          animate={
+            reducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 1, y: [0, -4, 0] }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0.4, delay: item.delay }
+              : {
+                  opacity: { duration: 0.4, delay: item.delay },
+                  y: {
+                    duration: 3.2 + idx * 0.25,
+                    delay: item.delay,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  },
+                }
+          }
+          whileHover={{ scale: 1.12, y: -4 }}
+          className="cursor-default select-none"
+        >
+          {item.node}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+function MobileDataMediaIcons({ reducedMotion }: { reducedMotion: boolean }) {
+  const items = [
+    {
+      name: 'Android SDK & Java',
+      delay: 0.06,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#16a34a] to-[#14532d] border border-emerald-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(22,163,74,0.35)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#a3e635]" fill="currentColor">
+            <path d="M17.52 9.21l1.24-2.14a.44.44 0 00-.16-.6.44.44 0 00-.6.16l-1.26 2.18a7.47 7.47 0 00-9.48 0L6 6.63a.44.44 0 00-.6-.16.44.44 0 00-.16.6l1.24 2.14A7.2 7.2 0 003.5 15h17a7.2 7.2 0 00-2.98-5.79zM8.5 12.75a.85.85 0 110-1.7.85.85 0 010 1.7zm7 0a.85.85 0 110-1.7.85.85 0 010 1.7z" />
+          </svg>
+        </div>
+      ),
+    },
+    {
+      name: 'Firebase',
+      delay: 0.14,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2a1a06] to-[#140d04] border border-amber-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(245,158,11,0.28)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
+            <path d="M5.5 17.5L7.6 4.4c.1-.7 1-.9 1.4-.3l2.6 4.7 3.1-3.4c.4-.5 1.2-.3 1.4.4L18.5 17.5 12 21l-6.5-3.5z" fill="#FFCA28" />
+            <path d="M5.5 17.5L12 21l6.5-3.5-3.8-8.1-9.2 8.1z" fill="#F57C00" />
+          </svg>
+        </div>
+      ),
+    },
+    {
+      name: 'Adobe Premiere Pro',
+      delay: 0.22,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#00005B] border border-[#9999FF]/45 flex items-center justify-center shadow-[0_6px_18px_rgba(153,153,255,0.25)]">
+          <span className="text-[#9999FF] font-extrabold text-base tracking-tight">Pr</span>
+        </div>
+      ),
+    },
+    {
+      name: 'Adobe Photoshop',
+      delay: 0.3,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#001E36] border border-[#31A8FF]/45 flex items-center justify-center shadow-[0_6px_18px_rgba(49,168,255,0.25)]">
+          <span className="text-[#31A8FF] font-extrabold text-base tracking-tight">Ps</span>
+        </div>
+      ),
+    },
+    {
+      name: 'CapCut Video Editing',
+      delay: 0.38,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#11131a] border border-white/25 flex items-center justify-center shadow-[0_6px_18px_rgba(255,255,255,0.1)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 7l14 5-14 5" />
+            <path d="M19 7L5 12l14 5" />
+          </svg>
+        </div>
+      ),
+    },
+    {
+      name: 'Excel & Data Analysis',
+      delay: 0.46,
+      node: (
+        <div className="w-11 h-11 rounded-xl bg-[#107C41] border border-emerald-300/35 flex items-center justify-center shadow-[0_6px_18px_rgba(16,124,65,0.35)]">
+          <span className="text-white font-extrabold text-sm tracking-tight">XLS</span>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 max-w-[300px] lg:ml-auto">
+      {items.map((item, idx) => (
+        <motion.div
+          key={item.name}
+          title={item.name}
+          initial={{ opacity: 0, y: 12 }}
+          animate={
+            reducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 1, y: [0, -4, 0] }
+          }
+          transition={
+            reducedMotion
+              ? { duration: 0.4, delay: item.delay }
+              : {
+                  opacity: { duration: 0.4, delay: item.delay },
+                  y: {
+                    duration: 3.4 + idx * 0.22,
+                    delay: item.delay,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  },
+                }
+          }
+          whileHover={{ scale: 1.12, y: -4 }}
+          className="cursor-default select-none"
+        >
+          {item.node}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+export default function Hero({ onOpenCV, profilePic }: HeroProps) {
+  const [mousePos, setMousePos] = useState({ x: 50, y: 45 });
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     setMousePos({ x, y });
   };
 
+  const offsetX = shouldReduceMotion ? 0 : (mousePos.x - 50) * 0.14;
+  const offsetY = shouldReduceMotion ? 0 : (mousePos.y - 45) * 0.14;
+
   const handleScrollTo = (id: string) => {
     const targetEl = document.getElementById(id);
     if (targetEl) {
       window.scrollTo({
-        top: targetEl.offsetTop - 85,
+        top: targetEl.offsetTop - 80,
         behavior: 'smooth',
       });
     }
@@ -32,189 +229,159 @@ export default function Hero({ onOpenCV, profilePic }: HeroProps) {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative min-h-[88vh] flex items-center justify-center pt-28 pb-20 bg-[#07080b] overflow-hidden"
+      className="relative min-h-[92vh] flex items-center pt-24 pb-10 bg-[#040711] overflow-hidden"
     >
-      {/* Interactive Ambient Radial Mesh */}
-      <div 
-        className="absolute inset-0 pointer-events-none select-none transition-opacity duration-700" 
+      {/* Engineering Grid Background + Ambient Violet/Cobalt Center Glow */}
+      <div className="absolute inset-0 hero-grid-bg pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute inset-0 pointer-events-none select-none"
         style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}% ${mousePos.y}%, rgba(245, 158, 11, 0.08), transparent 70%), radial-gradient(800px circle at 80% 20%, rgba(245, 158, 11, 0.04), transparent 60%)`
+          background:
+            'radial-gradient(ellipse 520px 560px at 50% 54%, rgba(99, 102, 241, 0.42), rgba(37, 99, 235, 0.18) 46%, transparent 74%)',
         }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 pointer-events-none select-none transition-opacity duration-500"
+        style={{
+          background: `radial-gradient(520px circle at ${mousePos.x}% ${mousePos.y}%, rgba(245, 158, 11, 0.08), transparent 70%)`,
+        }}
+        aria-hidden="true"
       />
 
-      {/* Decorative Micro Grid Overlay */}
-      <div 
-        className="absolute inset-0 opacity-[0.14] pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px)',
-          backgroundSize: '32px 32px'
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left Side: Headline & Bio */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
-          {/* Status Kicker with Radar Pulse */}
+      <div className="max-w-[1320px] mx-auto px-6 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-4">
+          {/* LEFT WING: Monumental Headline + Dev Stack Icons + Intro + CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md text-xs font-mono text-white/80 mb-5 shadow-sm"
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span className="text-white/90">BSc. Computer Science '25</span>
-            <span aria-hidden="true" className="text-white/30">·</span>
-            <span className="text-amber-400 font-medium">Available for Developer Roles</span>
-          </motion.div>
-
-          {/* Main Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-white tracking-tight leading-[1.1]"
-          >
-            Raji Kumsa
-          </motion.h1>
-
-          {/* Elevated 1-line headline summary */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 p-4 bg-gradient-to-r from-white/[0.05] via-white/[0.02] to-transparent border border-white/[0.08] rounded-2xl max-w-2xl text-left backdrop-blur-sm"
-          >
-            <p className="text-white/90 text-sm sm:text-base font-medium leading-relaxed font-sans">
-              Backend &amp; Android developer &mdash; C#/ASP.NET Core, Java/Firebase. Trilingual (English, Amharic, Afan Oromo). Open to junior roles in Addis Ababa or remote.
-            </p>
-          </motion.div>
-
-          {/* Action Buttons with Shimmer & Glow */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap gap-3.5 mt-7 items-center"
-          >
-            <button
-              onClick={() => handleScrollTo('projects')}
-              className="relative group overflow-hidden px-6 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black text-sm font-bold rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-2 shadow-lg shadow-amber-500/20 active:scale-[0.98]"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <span>View Projects</span>
-                <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <h1 className="leading-none">
+              <span className="block font-condensed-display text-white text-[72px] sm:text-[92px] lg:text-[104px] leading-[0.84]">
+                Build
               </span>
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform pointer-events-none" />
-            </button>
+              <span className="block font-editorial-italic text-white text-4xl sm:text-5xl lg:text-[54px] leading-none mt-1">
+                systems
+              </span>
+            </h1>
 
-            <button
-              onClick={() => handleScrollTo('contact')}
-              className="px-6 py-3.5 bg-[#0e1118] hover:bg-[#151a26] text-white border border-white/[0.12] hover:border-amber-400/40 text-sm font-semibold rounded-xl transition-all duration-200 cursor-pointer shadow-sm active:scale-[0.98]"
-            >
-              Get in Touch
-            </button>
+            <span className="mt-8 mb-3 block text-[11px] font-bold tracking-[0.22em] uppercase text-amber-400">
+              Dev Stack
+            </span>
 
-            <button
-              onClick={onOpenCV}
-              className="px-4 py-3.5 text-amber-400 hover:text-white text-sm font-semibold transition-colors duration-200 cursor-pointer flex items-center gap-1 group"
-            >
-              <span>Curriculum Vitae</span>
-              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </button>
+            <DevStackIcons reducedMotion={shouldReduceMotion} />
+
+            <div className="mt-7 max-w-xs sm:max-w-sm">
+              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-400">
+                Backend &amp; Android Developer
+              </p>
+              <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                I architect tested C# &amp; ASP.NET Core APIs, then ship localized Android apps and clean web interfaces.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <motion.button
+                type="button"
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                onClick={() => handleScrollTo('projects')}
+                className="group px-6 py-3 bg-amber-400 hover:bg-amber-300 text-[#040711] text-[11px] font-extrabold tracking-[0.16em] uppercase rounded-full transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-[0_10px_30px_rgba(245,158,11,0.28)]"
+              >
+                <span>View My Work</span>
+                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+              </motion.button>
+
+              <button
+                type="button"
+                onClick={onOpenCV}
+                className="px-5 py-3 border border-white/20 hover:border-amber-400/60 text-slate-200 hover:text-amber-300 text-[11px] font-bold tracking-[0.14em] uppercase rounded-full transition-colors duration-200 cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              >
+                <FileText size={13} className="text-amber-400" />
+                <span>CV</span>
+              </button>
+            </div>
           </motion.div>
 
-          {/* Direct Clickable Contacts Row */}
+          {/* CENTER STAGE: Backlit Transparent Cutout Portrait with Smooth Bottom Feather */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-5 mt-7 pt-6 border-t border-white/[0.08] text-xs font-sans text-white/70"
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 flex justify-center items-end order-1 lg:order-2"
           >
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="inline-flex items-center gap-2 hover:text-amber-400 transition-colors py-1"
+            <motion.div
+              animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative w-[290px] sm:w-[360px] lg:w-[410px] aspect-[3/4] flex items-end justify-center group"
             >
-              <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center text-amber-400">
-                <Mail size={13} />
-              </div>
-              <span>{PERSONAL_INFO.email}</span>
-            </a>
-            <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
-            <a
-              href={`tel:${PERSONAL_INFO.phone}`}
-              className="inline-flex items-center gap-2 hover:text-amber-400 transition-colors py-1"
-            >
-              <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center text-amber-400">
-                <Phone size={13} />
-              </div>
-              <span>{PERSONAL_INFO.phone}</span>
-            </a>
-            <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
-            <a
-              href={PERSONAL_INFO.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 hover:text-amber-400 transition-colors py-1"
-            >
-              <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center text-amber-400">
-                <Linkedin size={13} />
-              </div>
-              <span>LinkedIn</span>
-            </a>
-            <span aria-hidden="true" className="text-white/20 hidden sm:inline">·</span>
-            <a
-              href={PERSONAL_INFO.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 hover:text-amber-400 transition-colors py-1"
-            >
-              <div className="w-6 h-6 rounded-md bg-white/[0.05] flex items-center justify-center text-amber-400">
-                <Github size={13} />
-              </div>
-              <span>GitHub</span>
-            </a>
-          </motion.div>
-        </div>
+              {/* Vibrant Backlit Cobalt / Indigo Halo behind Portrait */}
+              <motion.div
+                animate={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: [1, 1.07, 1], opacity: [0.65, 0.9, 0.65] }
+                }
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+                style={{
+                  transform: `translate3d(${-offsetX * 1.3}px, ${-offsetY * 1.3}px, 0)`,
+                }}
+                className="absolute inset-8 rounded-full bg-indigo-500/45 blur-[64px] pointer-events-none transition-transform duration-300 ease-out"
+                aria-hidden="true"
+              />
+              <motion.div
+                animate={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: [1.05, 0.95, 1.05], opacity: [0.25, 0.5, 0.25] }
+                }
+                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-16 rounded-full bg-blue-400/25 blur-3xl pointer-events-none"
+                aria-hidden="true"
+              />
 
-        {/* Right Side: High-Craft Portrait Frame with Glow Aura */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 flex justify-center"
-        >
-          <div className="relative group/frame w-full max-w-[360px]">
-            {/* Ambient Breathing Amber Glow Behind Image */}
-            <div className="absolute -inset-2 bg-gradient-to-r from-amber-500/25 via-orange-500/15 to-amber-600/25 rounded-3xl blur-2xl opacity-60 group-hover/frame:opacity-90 transition-opacity duration-700 pointer-events-none" />
-
-            <div className="relative bg-[#0d1017] rounded-2xl border border-white/[0.12] p-3 shadow-2xl overflow-hidden backdrop-blur-md">
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#07080b]">
+              {/* Feathered Transparent Portrait */}
+              <div
+                style={{
+                  transform: `translate3d(${offsetX}px, ${offsetY}px, 0)`,
+                }}
+                className="relative z-10 w-full h-full hero-photo-feather overflow-hidden transition-transform duration-300 ease-out"
+              >
                 <img
                   src={profilePic}
-                  alt="Raji Kumsa"
+                  alt="Raji Kumsa — Backend and Android Developer"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top filter contrast-[1.03] group-hover/frame:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07080b]/90 via-[#07080b]/20 to-transparent pointer-events-none" />
-                
-                {/* Floating Micro Badge */}
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/[0.12] flex items-center gap-1.5 text-[10px] font-mono font-medium text-amber-300">
-                  <Terminal size={11} className="text-amber-400" />
-                  <span>Software Engineer</span>
-                </div>
-
-                {/* Bottom Frame Info */}
-                <div className="absolute bottom-3.5 left-4 right-4 text-left">
-                  <p className="text-white font-bold text-base font-heading tracking-tight">Raji Kumsa</p>
-                  <p className="text-amber-400 text-xs font-mono mt-0.5">BSc. Computer Science · Arsi University</p>
-                </div>
               </div>
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT WING: Monumental Amber Headline + Mobile, Data & Media Icons */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right order-3"
+          >
+            <div className="leading-none">
+              <span className="block font-condensed-display text-amber-400 text-[72px] sm:text-[92px] lg:text-[104px] leading-[0.84]">
+                Ship
+              </span>
+              <span className="block font-editorial-italic text-white text-4xl sm:text-5xl lg:text-[54px] leading-none mt-1">
+                products
+              </span>
             </div>
-          </div>
-        </motion.div>
+
+            <span className="mt-8 mb-3 block text-[11px] font-bold tracking-[0.22em] uppercase text-amber-400">
+              Mobile, Data &amp; Media
+            </span>
+
+            <MobileDataMediaIcons reducedMotion={shouldReduceMotion} />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

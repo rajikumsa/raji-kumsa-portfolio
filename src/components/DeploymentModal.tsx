@@ -1,5 +1,4 @@
-import { X, ExternalLink, Check, Copy, Globe, Github, Sparkles, Layers, ShieldCheck, Download } from 'lucide-react';
-import { useState } from 'react';
+import { X, ExternalLink, Globe, Download } from 'lucide-react';
 
 interface DeploymentModalProps {
   isOpen: boolean;
@@ -10,14 +9,13 @@ const DEPLOY_OPTIONS = [
   {
     name: 'Vercel',
     badge: 'Recommended · 1-Click',
-    tagline: 'Fastest & most popular for React & Vite',
+    tagline: 'Fastest hosting for React & Vite',
     link: 'https://vercel.com/new',
     buttonText: 'Deploy on Vercel',
-    accentColor: 'border-white/20 hover:border-white',
     steps: [
       'Log into vercel.com/new with GitHub',
       'Click "Import" next to raji-kumsa-portfolio',
-      'Click "Deploy" (all Vite build settings auto-detected)',
+      'Click "Deploy" (Vite build settings are auto-detected)',
     ],
   },
   {
@@ -26,23 +24,21 @@ const DEPLOY_OPTIONS = [
     tagline: 'Hosted directly from your existing GitHub repository',
     link: 'https://github.com/rajikumsa/raji-kumsa-portfolio/settings/pages',
     buttonText: 'Open GitHub Pages Settings',
-    accentColor: 'border-space-gold/30 hover:border-space-gold',
     steps: [
       'Go to repo Settings → Pages',
       'Under Source, select "GitHub Actions"',
-      'Automated workflow (.github/workflows/deploy.yml) publishes live',
+      'Publish live directly from your main branch',
     ],
   },
   {
     name: 'Cloudflare Pages',
     badge: 'Unlimited Bandwidth',
-    tagline: 'Lightning fast global edge network',
+    tagline: 'Fast global edge network',
     link: 'https://pages.cloudflare.com',
     buttonText: 'Open Cloudflare Pages',
-    accentColor: 'border-amber-500/30 hover:border-amber-500',
     steps: [
       'Connect GitHub account at pages.cloudflare.com',
-      'Select raji-kumsa-portfolio and choose Vite framework preset',
+      'Select raji-kumsa-portfolio and choose Vite preset',
       'Click Save & Deploy to publish to .pages.dev',
     ],
   },
@@ -52,50 +48,38 @@ const DEPLOY_OPTIONS = [
     tagline: 'Free cloud hosting with automatic SSL',
     link: 'https://dashboard.render.com',
     buttonText: 'Open Render Dashboard',
-    accentColor: 'border-emerald-500/30 hover:border-emerald-500',
     steps: [
       'Click "New +" → "Static Site" on Render',
-      'Connect raji-kumsa-portfolio repo',
+      'Connect raji-kumsa-portfolio repository',
       'Set Build Command: npm run build, Publish Directory: dist',
     ],
   },
 ];
 
 export default function DeploymentModal({ isOpen, onClose }: DeploymentModalProps) {
-  const [copiedLink, setCopiedLink] = useState<string | null>(null);
-
   if (!isOpen) return null;
 
-  const copyText = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedLink(id);
-    setTimeout(() => setCopiedLink(null), 2000);
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#0a0a0a] border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+      <div className="relative w-full max-w-2xl bg-[#0b1020] border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#050505]">
+        <div className="p-6 border-b border-white/10 flex items-center justify-between bg-[#040711]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-space-gold/10 border border-space-gold/30 flex items-center justify-center text-space-gold">
+            <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
               <Globe size={20} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white font-heading flex items-center gap-2">
-                <span>Free Deployment Platforms</span>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-space-gold/10 text-space-gold border border-space-gold/30">
-                  Ready
-                </span>
+              <h3 className="text-base font-bold text-white">
+                Free Deployment Platforms
               </h3>
-              <p className="text-xs text-white/50 font-sans">
-                Deploy your portfolio for free directly from <code className="text-white/80">rajikumsa/raji-kumsa-portfolio</code>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Deploy directly from <code className="text-slate-200">rajikumsa/raji-kumsa-portfolio</code>
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-white/40 hover:text-white hover:bg-white/5 rounded-xl transition cursor-pointer"
+            className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition cursor-pointer"
             aria-label="Close dialog"
           >
             <X size={18} />
@@ -104,19 +88,18 @@ export default function DeploymentModal({ isOpen, onClose }: DeploymentModalProp
 
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-5 text-left">
-          {/* Quick Platform Cards Grid */}
           <div className="space-y-3">
             {DEPLOY_OPTIONS.map((opt) => (
               <div
                 key={opt.name}
-                className={`p-4 rounded-xl bg-white/[0.02] border transition-all ${opt.accentColor}`}
+                className="p-4 rounded-xl bg-[#040711]/70 border border-white/[0.08] hover:border-amber-400/40 transition-colors"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <h4 className="text-sm font-bold text-white font-heading">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-2">
+                  <div>
+                    <h4 className="text-sm font-bold text-white inline-block mr-2.5">
                       {opt.name}
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-space-gold border border-white/5">
+                    <span className="text-xs font-medium text-amber-400">
                       {opt.badge}
                     </span>
                   </div>
@@ -125,22 +108,21 @@ export default function DeploymentModal({ isOpen, onClose }: DeploymentModalProp
                     href={opt.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white text-white hover:text-black text-xs font-semibold rounded-lg transition self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white text-white hover:text-[#040711] text-xs font-semibold rounded-lg transition self-start sm:self-auto"
                   >
                     <span>{opt.buttonText}</span>
                     <ExternalLink size={12} />
                   </a>
                 </div>
 
-                <p className="text-xs text-white/60 mb-3 font-sans">
+                <p className="text-xs text-slate-400 mb-3">
                   {opt.tagline}
                 </p>
 
-                {/* Steps */}
-                <div className="space-y-1 bg-black/40 p-3 rounded-lg border border-white/5 text-[11px] text-white/70">
+                <div className="space-y-1 text-xs text-slate-300 pt-2.5 border-t border-white/[0.06]">
                   {opt.steps.map((step, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <span className="text-space-gold font-mono font-bold">{idx + 1}.</span>
+                      <span className="text-amber-400 font-bold tabular-nums">{idx + 1}.</span>
                       <span>{step}</span>
                     </div>
                   ))}
@@ -149,20 +131,19 @@ export default function DeploymentModal({ isOpen, onClose }: DeploymentModalProp
             ))}
           </div>
 
-          {/* Download Bundle Helper */}
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-bold text-white font-heading">
+              <p className="text-xs font-bold text-white">
                 Manual Archive (Offline Backup)
               </p>
-              <p className="text-[11px] text-white/50 font-sans">
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 Download the complete source files in a single zip package.
               </p>
             </div>
             <a
               href="/portfolio-source.zip"
               download="raji-kumsa-portfolio-updated.zip"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-space-gold text-black text-xs font-bold rounded-lg hover:bg-space-gold/90 transition shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-400 text-[#040711] text-xs font-bold rounded-lg hover:bg-amber-300 transition shrink-0"
             >
               <Download size={13} />
               <span>Download ZIP</span>
@@ -171,9 +152,9 @@ export default function DeploymentModal({ isOpen, onClose }: DeploymentModalProp
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-[#050505] border-t border-white/10 flex items-center justify-between">
-          <div className="text-[11px] text-white/40 font-mono">
-            Repository: github.com/rajikumsa/raji-kumsa-portfolio
+        <div className="p-4 bg-[#040711] border-t border-white/10 flex items-center justify-between">
+          <div className="text-[11px] text-slate-400">
+            github.com/rajikumsa/raji-kumsa-portfolio
           </div>
           <button
             onClick={onClose}

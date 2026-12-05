@@ -1,70 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Outfit", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-space-bg: #07080b;
-  --color-space-card: #0e1118;
-  --color-space-card-hover: #141824;
-  --color-space-text: #e2e8f0;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-serif-italic: "Fraunces", Georgia, serif;
+
+  --color-midnight: #040711;
+  --color-midnight-card: #0b1020;
+  --color-midnight-elevated: #11182d;
+  --color-cobalt: #2563eb;
+  --color-amber-accent: #f59e0b;
+  --color-amber-bright: #fbbf24;
   --color-space-gold: #f59e0b;
-  --color-space-gold-light: #fbbf24;
 }
 
 :root {
-  --space-bg: #07080b;
-  --space-card: #0e1118;
-  --space-text: #e2e8f0;
+  --midnight: #040711;
+  --midnight-card: #0b1020;
+  --cobalt: #2563eb;
+  --amber-accent: #f59e0b;
+  --amber-bright: #fbbf24;
   --space-gold: #f59e0b;
-  --space-gold-light: #fbbf24;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--space-bg);
-    color: var(--space-text);
+    background-color: var(--midnight);
+    color: #e2e8f0;
   }
 
   body {
-    background-color: var(--space-bg);
+    background-color: var(--midnight);
+    font-family: var(--font-sans);
     overflow-x: hidden;
   }
 }
 
-/* Custom scrollbar */
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #07080b;
+  background: #040711;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2433;
+  background: #1a2238;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #f59e0b;
 }
 
-/* Shimmer shine animation for primary action buttons */
-@keyframes shine {
-  from {
-    transform: translateX(-100%);
-  }
+/* Display typography helpers */
+.font-editorial-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.font-condensed-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Hero atmospheric cobalt + amber glow */
+.glow-hero-aura {
+  background:
+    radial-gradient(ellipse 520px 580px at 50% 56%, rgba(37, 99, 235, 0.55), rgba(37, 99, 235, 0.18) 42%, transparent 72%),
+    radial-gradient(ellipse 380px 280px at 50% 95%, rgba(245, 158, 11, 0.16), transparent 72%),
+    radial-gradient(ellipse 800px 440px at 10% 0%, rgba(37, 99, 235, 0.14), transparent 70%);
+}
+
+/* Subtle engineering grid mask */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 80%);
+}
+
+/* Soft feathered bottom + side fade for transparent Hero portrait cutout */
+.hero-photo-feather {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.72) 80%, transparent 99%),
+    radial-gradient(ellipse 68% 92% at 50% 42%, #000 66%, rgba(0, 0, 0, 0.75) 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.72) 80%, transparent 99%),
+    radial-gradient(ellipse 68% 92% at 50% 42%, #000 66%, rgba(0, 0, 0, 0.75) 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Orbital rings for Tech Stack */
+@keyframes orbit-spin {
   to {
-    transform: translateX(100%);
+    transform: rotate(360deg);
   }
 }
 
-.animate-shimmer {
-  animation: shine 2.5s infinite;
+.orbit-ring-cw {
+  animation: orbit-spin 44s linear infinite;
 }
 
-/* Infinite Marquee animation */
+.orbit-ring-ccw {
+  animation: orbit-spin 64s linear infinite reverse;
+}
+
+.orbit-upright-ccw {
+  animation: orbit-spin 44s linear infinite reverse;
+}
+
+.orbit-upright-cw {
+  animation: orbit-spin 64s linear infinite;
+}
+
+.orbit-stage:hover .orbit-ring-cw,
+.orbit-stage:hover .orbit-ring-ccw,
+.orbit-stage:hover .orbit-upright-ccw,
+.orbit-stage:hover .orbit-upright-cw,
+.orbit-stage:focus-within .orbit-ring-cw,
+.orbit-stage:focus-within .orbit-ring-ccw,
+.orbit-stage:focus-within .orbit-upright-ccw,
+.orbit-stage:focus-within .orbit-upright-cw {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring-cw,
+  .orbit-ring-ccw,
+  .orbit-upright-ccw,
+  .orbit-upright-cw {
+    animation: none;
+  }
+}
+
+/* Marquee ticker */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -72,26 +147,17 @@
 
 .animate-marquee {
   display: flex;
-  width: 200%;
-  animation: marquee 28s linear infinite;
+  width: max-content;
+  animation: marquee 32s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Subtle breathing glow for ambient lights */
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1);
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
   }
-  50% {
-    opacity: 0.65;
-    transform: scale(1.08);
-  }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
 }

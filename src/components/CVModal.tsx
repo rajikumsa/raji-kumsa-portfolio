@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, Mail, Phone, MapPin, Printer, Copy, Check, Download, Github } from 'lucide-react';
-import { PERSONAL_INFO, PROJECTS_DATA, EXPERIENCE_DATA, SKILLS_DATA, CERTIFICATIONS_DATA } from '../data';
+import { PERSONAL_INFO, PROJECTS_DATA, EXPERIENCE_DATA, SKILL_GROUPS, CERTIFICATIONS_DATA } from '../data';
 interface CVModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -119,8 +119,7 @@ export default function CVModal({ isOpen, onClose, profilePic }: CVModalProps) {
                   </a>
                 </div>
                 <div className="flex items-center justify-center sm:justify-end gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                  <span className="text-white/50 font-sans">Available immediately</span>
+                  <span className="text-amber-400 font-sans font-medium">Available immediately</span>
                 </div>
               </div>
             </div>
@@ -131,29 +130,16 @@ export default function CVModal({ isOpen, onClose, profilePic }: CVModalProps) {
               <p className="text-white/70 text-xs leading-relaxed font-sans">{PERSONAL_INFO.bio}</p>
             </div>
 
-            {/* Technical & Soft Skills */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h2 className="text-sm font-semibold tracking-wider text-space-gold uppercase font-heading mb-3 border-b border-white/5 pb-1">Technical Competence</h2>
-                <div className="grid grid-cols-2 gap-2 text-xs text-white/80">
-                  {SKILLS_DATA.filter(s => s.category === 'technical').map(skill => (
-                    <div key={skill.name} className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-space-gold"></span>
-                      <span>{skill.name}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h2 className="text-sm font-semibold tracking-wider text-space-gold uppercase font-heading mb-3 border-b border-white/5 pb-1">Interpersonal Soft Skills</h2>
-                <div className="grid grid-cols-2 gap-2 text-xs text-white/85">
-                  {SKILLS_DATA.filter(s => s.category === 'soft').map(skill => (
-                    <div key={skill.name} className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                      <span>{skill.name}</span>
-                    </div>
-                  ))}
-                </div>
+            {/* Skills */}
+            <div className="mt-8">
+              <h2 className="text-sm font-semibold tracking-wider text-space-gold uppercase font-heading mb-3 border-b border-white/5 pb-1">Skills</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-white/85">
+                {SKILL_GROUPS.map(group => (
+                  <div key={group.id}>
+                    <span className="font-semibold text-space-gold">{group.category}: </span>
+                    <span className="text-white/80">{group.items.join(', ')}</span>
+                  </div>
+                ))}
               </div>
             </div>
 

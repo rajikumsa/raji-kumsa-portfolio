@@ -1,29 +1,22 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Github, Linkedin, ArrowUpRight, Copy, Check, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Github, Linkedin, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const copyPhone = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
+  const handleCopy = (value: string, field: 'email' | 'phone') => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) {
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       setStatus('error');
       return;
     }
@@ -32,64 +25,58 @@ export default function Contact() {
     setTimeout(() => {
       setStatus('success');
       setFormState({ name: '', email: '', message: '' });
-    }, 1200);
+    }, 600);
   };
 
   return (
-    <section id="contact" className="py-20 bg-[#07080b] relative border-t border-white/[0.08] text-left overflow-hidden">
-      {/* Background ambient lighting */}
-      <div 
-        className="pointer-events-none absolute -bottom-20 left-1/3 w-96 h-96 rounded-full bg-amber-500/5 blur-[120px]"
+    <section
+      id="contact"
+      className="py-24 bg-[#040711] relative border-t border-white/[0.08] text-left overflow-hidden"
+    >
+      <div
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-blue-600/10 blur-[140px]"
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
+      <div className="max-w-[1220px] mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Column: Editorial Headline + Direct Contact Channels */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl mb-12"
+          className="lg:col-span-5"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-medium mb-3">
-            <Sparkles size={13} className="text-amber-400" />
-            <span>LET&apos;S CONNECT</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-white tracking-tight">
+          <span className="block text-xs font-bold tracking-[0.22em] uppercase text-amber-400 mb-3">
             Contact
+          </span>
+          <h2 className="leading-none">
+            <span className="block font-editorial-italic text-white text-4xl sm:text-5xl">
+              let&apos;s build
+            </span>
+            <span className="block font-condensed-display text-amber-400 text-6xl sm:text-7xl lg:text-[84px] leading-[0.9] mt-1">
+              Together
+            </span>
           </h2>
-          <p className="text-neutral-400 text-base leading-relaxed mt-3 font-sans font-light">
-            Open to software engineering opportunities in Addis Ababa or remote. Reach out directly or send a message.
+
+          <p className="mt-4 text-slate-300/90 text-sm sm:text-base leading-relaxed">
+            Open to backend and Android developer roles in Addis Ababa or remote. Reach out directly or send a note.
           </p>
-        </motion.div>
 
-        {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Direct Details (5 columns) */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 space-y-4"
-          >
-            <h3 className="text-lg font-bold font-heading text-white mb-4">
-              Direct Contact
-            </h3>
-
-            {/* Email Card */}
-            <div className="group bg-[#0e1118] border border-white/[0.08] hover:border-amber-500/40 p-5 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 shadow-xl shadow-black/40">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-500 group-hover:text-black transition-all duration-300">
-                  <Mail size={18} />
+          <div className="mt-8 space-y-3">
+            {/* Email Channel */}
+            <div className="bg-[#0b1020] border border-white/[0.08] hover:border-amber-400/50 p-4 rounded-xl flex items-center justify-between gap-3 transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-amber-400 text-[#040711] flex items-center justify-center shrink-0">
+                  <Mail size={16} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500 block">Email Address</span>
+                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-amber-400 block">
+                    Email
+                  </span>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="text-white font-medium text-xs sm:text-sm hover:text-amber-300 transition truncate block"
-                    title="Click to open default email client"
+                    className="text-sm font-medium text-white hover:text-amber-300 transition-colors truncate block"
                   >
                     {PERSONAL_INFO.email}
                   </a>
@@ -97,35 +84,37 @@ export default function Contact() {
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
-                  onClick={copyEmail}
-                  className="p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition text-xs flex items-center gap-1 cursor-pointer"
-                  title="Copy email to clipboard"
+                  type="button"
+                  onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                  className="p-2 text-slate-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+                  aria-label="Copy email"
+                  title="Copy email"
                 >
-                  {copiedEmail ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                  <span className="text-[10px] hidden sm:inline">{copiedEmail ? 'Copied' : 'Copy'}</span>
+                  {copiedField === 'email' ? <Check size={14} className="text-amber-400" /> : <Copy size={14} />}
                 </button>
                 <a
                   href={`mailto:${PERSONAL_INFO.email}`}
-                  className="text-amber-400 hover:text-white transition p-2 hover:bg-white/5 rounded-lg"
-                  title="Open mail application"
+                  className="p-2 text-amber-400 hover:text-white rounded-lg transition-colors"
+                  aria-label="Send email"
                 >
                   <ArrowUpRight size={16} />
                 </a>
               </div>
             </div>
 
-            {/* Phone Card */}
-            <div className="group bg-[#0e1118] border border-white/[0.08] hover:border-amber-500/40 p-5 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 shadow-xl shadow-black/40">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-500 group-hover:text-black transition-all duration-300">
-                  <Phone size={18} />
+            {/* Phone Channel */}
+            <div className="bg-[#0b1020] border border-white/[0.08] hover:border-amber-400/50 p-4 rounded-xl flex items-center justify-between gap-3 transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-amber-400 text-[#040711] flex items-center justify-center shrink-0">
+                  <Phone size={16} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500 block">Phone / Mobile</span>
+                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-amber-400 block">
+                    Phone
+                  </span>
                   <a
                     href={`tel:${PERSONAL_INFO.phone}`}
-                    className="text-white font-medium text-xs sm:text-sm hover:text-amber-300 transition block"
-                    title="Click to call phone"
+                    className="text-sm font-medium text-white hover:text-amber-300 transition-colors tabular-nums block"
                   >
                     {PERSONAL_INFO.phone}
                   </a>
@@ -133,48 +122,44 @@ export default function Contact() {
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
-                  onClick={copyPhone}
-                  className="p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition text-xs flex items-center gap-1 cursor-pointer"
-                  title="Copy phone to clipboard"
+                  type="button"
+                  onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
+                  className="p-2 text-slate-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+                  aria-label="Copy phone number"
+                  title="Copy phone number"
                 >
-                  {copiedPhone ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
-                  <span className="text-[10px] hidden sm:inline">{copiedPhone ? 'Copied' : 'Copy'}</span>
+                  {copiedField === 'phone' ? <Check size={14} className="text-amber-400" /> : <Copy size={14} />}
                 </button>
                 <a
                   href={`tel:${PERSONAL_INFO.phone}`}
-                  className="text-amber-400 hover:text-white transition p-2 hover:bg-white/5 rounded-lg"
-                  title="Call number"
+                  className="p-2 text-amber-400 hover:text-white rounded-lg transition-colors"
+                  aria-label="Call phone"
                 >
                   <ArrowUpRight size={16} />
                 </a>
               </div>
             </div>
 
-            {/* Location Card */}
-            <div className="bg-[#0e1118] border border-white/[0.08] p-5 rounded-2xl flex items-center gap-3.5 shadow-xl shadow-black/40">
-              <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
-                <MapPin size={18} />
+            {/* Location & Socials Row */}
+            <div className="bg-[#0b1020] border border-white/[0.08] p-4 rounded-xl flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white/[0.06] text-amber-400 flex items-center justify-center shrink-0">
+                  <MapPin size={16} />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-slate-400 block">
+                    Location
+                  </span>
+                  <span className="text-sm font-medium text-white">{PERSONAL_INFO.location}</span>
+                </div>
               </div>
-              <div>
-                <span className="text-[10px] font-mono uppercase text-neutral-500 block">Location</span>
-                <span className="text-white font-medium text-xs sm:text-sm">
-                  {PERSONAL_INFO.location}
-                </span>
-              </div>
-            </div>
 
-            {/* Socials Card */}
-            <div className="bg-[#0e1118] border border-white/[0.08] p-5 rounded-2xl flex items-center justify-between shadow-xl shadow-black/40">
-              <div>
-                <span className="text-[10px] font-mono uppercase text-neutral-500 block">Public Profiles</span>
-                <span className="text-white text-xs sm:text-sm font-medium">GitHub & LinkedIn</span>
-              </div>
-              <div className="flex gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={PERSONAL_INFO.socials.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-xl bg-white/[0.04] text-neutral-300 hover:text-white hover:bg-white/10 transition border border-white/[0.06]"
+                  className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-amber-400 hover:border-amber-400/50 transition-colors"
                   aria-label="GitHub"
                 >
                   <Github size={16} />
@@ -183,109 +168,107 @@ export default function Contact() {
                   href={PERSONAL_INFO.socials.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-xl bg-white/[0.04] text-neutral-300 hover:text-white hover:bg-white/10 transition border border-white/[0.06]"
+                  className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-amber-400 hover:border-amber-400/50 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <Linkedin size={16} />
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* Form (7 columns) */}
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 bg-[#0e1118] border border-white/[0.08] p-6 sm:p-8 rounded-2xl shadow-xl shadow-black/40"
-          >
-            <h3 className="text-lg font-bold font-heading text-white mb-2">
-              Send a Direct Message
-            </h3>
-            <p className="text-neutral-400 text-xs sm:text-sm mb-6 font-light">
-              Fill in your details below and I will respond to your inquiry within 24 hours.
-            </p>
+        {/* Right Column: Clean Interactive Message Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 bg-[#0b1020] border border-white/[0.08] p-6 sm:p-8 rounded-2xl"
+        >
+          <h3 className="text-lg font-bold text-white">Send a Message</h3>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1 mb-6">
+            Share details about an engineering role or project and I will reply promptly.
+          </p>
 
-            {status === 'success' ? (
-              <div className="p-8 text-center bg-white/[0.02] rounded-xl border border-white/[0.08] space-y-3">
-                <CheckCircle2 size={40} className="text-amber-400 mx-auto" />
-                <h4 className="text-lg font-bold text-white font-heading">
-                  Message Sent Successfully
-                </h4>
-                <p className="text-neutral-400 text-xs sm:text-sm max-w-sm mx-auto font-sans font-light">
-                  Thank you for reaching out, {formState.name || 'there'}! I have received your message and look forward to connecting with you.
-                </p>
-                <button
-                  onClick={() => setStatus('idle')}
-                  className="mt-3 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl transition cursor-pointer"
-                >
-                  Send Another Message
-                </button>
+          {status === 'success' ? (
+            <div className="py-10 px-6 text-center bg-[#040711] rounded-xl border border-white/[0.08] space-y-3">
+              <div className="w-14 h-14 rounded-full bg-amber-400 text-[#040711] flex items-center justify-center mx-auto shadow-[0_0_32px_rgba(245,158,11,0.35)]">
+                <CheckCircle2 size={28} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 font-sans">
-                {status === 'error' && (
-                  <p className="text-amber-300 text-xs p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 font-medium">
-                    Please provide your name, email, and message before sending.
-                  </p>
-                )}
+              <h4 className="text-lg font-bold text-white">Message Sent</h4>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto">
+                Thanks for reaching out. I have received your message and will follow up soon.
+              </p>
+              <button
+                onClick={() => setStatus('idle')}
+                className="mt-2 px-5 py-2 border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-[#040711] text-xs font-bold rounded-lg transition-colors cursor-pointer"
+              >
+                Send Another Message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {status === 'error' && (
+                <p className="text-amber-300 text-xs p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 font-medium">
+                  Please enter your name, email address, and message before submitting.
+                </p>
+              )}
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="text-xs font-medium text-neutral-300 block mb-1.5">
+                  <label htmlFor="contact-name" className="text-xs font-semibold text-slate-300 block mb-1.5">
                     Your Name
                   </label>
                   <input
-                    id="name"
+                    id="contact-name"
                     type="text"
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    placeholder="e.g. Samuel Bekele"
-                    className="w-full px-4 py-3 bg-[#07080b] border border-white/[0.08] rounded-xl text-sm text-white placeholder-neutral-600 focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400/20 transition"
+                    placeholder="Samuel Bekele"
+                    className="w-full px-4 py-3 bg-[#040711] border border-white/[0.1] rounded-xl text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none transition-colors"
                   />
                 </div>
-
                 <div>
-                  <label htmlFor="email" className="text-xs font-medium text-neutral-300 block mb-1.5">
+                  <label htmlFor="contact-email" className="text-xs font-semibold text-slate-300 block mb-1.5">
                     Your Email
                   </label>
                   <input
-                    id="email"
+                    id="contact-email"
                     type="email"
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                    placeholder="e.g. samuel@example.com"
-                    className="w-full px-4 py-3 bg-[#07080b] border border-white/[0.08] rounded-xl text-sm text-white placeholder-neutral-600 focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400/20 transition"
+                    placeholder="samuel@company.com"
+                    className="w-full px-4 py-3 bg-[#040711] border border-white/[0.1] rounded-xl text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none transition-colors"
                   />
                 </div>
+              </div>
 
-                <div>
-                  <label htmlFor="message" className="text-xs font-medium text-neutral-300 block mb-1.5">
-                    Your Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Briefly describe your inquiry, engineering opportunity, or project..."
-                    className="w-full px-4 py-3 bg-[#07080b] border border-white/[0.08] rounded-xl text-sm text-white placeholder-neutral-600 focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400/20 transition resize-none"
-                  />
-                </div>
+              <div>
+                <label htmlFor="contact-message" className="text-xs font-semibold text-slate-300 block mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                  placeholder="Tell me about your team, role, or project..."
+                  className="w-full px-4 py-3 bg-[#040711] border border-white/[0.1] rounded-xl text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none transition-colors resize-none"
+                />
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="relative group w-full py-3.5 bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs rounded-xl transition duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 disabled:opacity-50 overflow-hidden"
-                >
-                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-                  <Send size={15} />
-                  <span>{status === 'sending' ? 'Sending Message...' : 'Send Message'}</span>
-                </button>
-              </form>
-            )}
-          </motion.div>
-        </div>
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="w-full py-3.5 bg-amber-400 hover:bg-amber-300 text-[#040711] font-bold text-xs uppercase tracking-[0.12em] rounded-xl transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <Send size={15} />
+                <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
+              </button>
+            </form>
+          )}
+        </motion.div>
       </div>
     </section>
   );

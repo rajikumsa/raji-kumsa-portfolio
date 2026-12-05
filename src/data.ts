@@ -190,19 +190,90 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
 ];
 
-export const SKILLS_DATA: Skill[] = [
-  // Backend
-  { name: 'C# / ASP.NET Core', category: 'technical', subCategory: 'Backend', iconName: 'CodeXml', level: 5, description: 'REST APIs, Entity Framework Core, LINQ, and MVC.' },
-  { name: 'RESTful API & Swagger', category: 'technical', subCategory: 'Backend', iconName: 'Network', level: 5, description: 'Endpoints, DTOs, routing, and OpenAPI documentation.' },
-  { name: 'xUnit & Moq Testing', category: 'technical', subCategory: 'Backend', iconName: 'ShieldCheck', level: 4, description: 'Automated unit tests, mocking layers, and assertions.' },
-  { name: 'SQL Server & DB Design', category: 'technical', subCategory: 'Backend', iconName: 'Database', level: 4, description: 'Relational schemas, queries, migrations, and indexes.' },
-  // Mobile & Web
-  { name: 'Java (Android SDK)', category: 'technical', subCategory: 'Mobile', iconName: 'Smartphone', level: 4, description: 'Native Android architecture, activities, and lifecycles.' },
-  { name: 'Firebase Sync & Auth', category: 'technical', subCategory: 'Mobile', iconName: 'Flame', level: 4, description: 'Real-time database, authentication, and offline caching.' },
-  { name: 'React & TypeScript', category: 'technical', subCategory: 'Frontend', iconName: 'Globe', level: 4, description: 'Modern components, SPA routing, and responsive design.' },
-  // Tools & Practices
-  { name: 'Docker & DevOps CI', category: 'technical', subCategory: 'DevOps', iconName: 'Box', level: 4, description: 'Containerization, Dockerfiles, and GitHub Actions CI.' },
-  { name: 'Git & GitHub', category: 'technical', subCategory: 'Tools', iconName: 'GitBranch', level: 5, description: 'Branching, code reviews, and version control.' },
-  { name: 'Trilingual (EN / AM / OM)', category: 'soft', subCategory: 'Languages', iconName: 'Languages', level: 5, description: 'Fluent in English, Amharic, and Afan Oromo; app localization.' },
-  { name: 'Agile & Teamwork', category: 'soft', subCategory: 'Practices', iconName: 'Users', level: 5, description: 'Sprint cycles, standups, and collaborative debugging.' },
+export interface SkillGroup {
+  id: string;
+  category: string;
+  short: string;
+  items: string[];
+  accent: string;
+  ring: 'inner' | 'outer';
+}
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'backend',
+    category: 'Backend',
+    short: 'C#/.NET',
+    items: ['C#', 'ASP.NET Core', 'REST APIs'],
+    accent: '#fbbf24',
+    ring: 'inner',
+  },
+  {
+    id: 'frontend',
+    category: 'Frontend',
+    short: 'React/TS',
+    items: ['React', 'TypeScript', 'HTML/CSS/JavaScript'],
+    accent: '#38bdf8',
+    ring: 'inner',
+  },
+  {
+    id: 'databases',
+    category: 'Databases',
+    short: 'SQL',
+    items: ['SQL Server', 'MySQL', 'Database Design'],
+    accent: '#60a5fa',
+    ring: 'inner',
+  },
+  {
+    id: 'mobile',
+    category: 'Mobile',
+    short: 'Android',
+    items: ['Java', 'Android SDK', 'Firebase'],
+    accent: '#4ade80',
+    ring: 'inner',
+  },
+  {
+    id: 'data-ai',
+    category: 'Data & AI',
+    short: 'Data',
+    items: ['Data Annotation', 'Data Cleaning', 'Excel (Pivot Tables, VLOOKUP)', 'Data Analysis'],
+    accent: '#a78bfa',
+    ring: 'outer',
+  },
+  {
+    id: 'it-support',
+    category: 'IT & Support',
+    short: 'IT/Net',
+    items: ['Networking', 'Hardware/Software Troubleshooting'],
+    accent: '#34d399',
+    ring: 'outer',
+  },
+  {
+    id: 'creative-media',
+    category: 'Creative & Media',
+    short: 'Media',
+    items: ['Adobe Photoshop', 'Adobe Premiere Pro', 'CapCut (Video Editing)'],
+    accent: '#f472b6',
+    ring: 'outer',
+  },
+  {
+    id: 'tools',
+    category: 'Tools',
+    short: 'Git',
+    items: ['Git/GitHub'],
+    accent: '#fb923c',
+    ring: 'outer',
+  },
 ];
+
+export const SKILLS_DATA: Skill[] = [
+  { name: 'C#, ASP.NET Core, REST APIs', category: 'technical', subCategory: 'Backend', iconName: 'CodeXml', level: 5, description: 'Backend services and REST APIs.' },
+  { name: 'React, TypeScript, HTML/CSS/JS', category: 'technical', subCategory: 'Frontend', iconName: 'Globe', level: 4, description: 'Responsive web interfaces.' },
+  { name: 'SQL Server, MySQL, DB Design', category: 'technical', subCategory: 'Databases', iconName: 'Database', level: 4, description: 'Relational databases.' },
+  { name: 'Java, Android SDK, Firebase', category: 'technical', subCategory: 'Mobile', iconName: 'Smartphone', level: 4, description: 'Native Android mobile apps.' },
+  { name: 'Data Annotation, Cleaning, Excel, Analysis', category: 'technical', subCategory: 'Data & AI', iconName: 'Database', level: 4, description: 'Pivot Tables, VLOOKUP, Data Analysis.' },
+  { name: 'Networking, Troubleshooting', category: 'technical', subCategory: 'IT & Support', iconName: 'Network', level: 4, description: 'Hardware & software support.' },
+  { name: 'Photoshop, Premiere Pro, CapCut', category: 'soft', subCategory: 'Creative & Media', iconName: 'Film', level: 4, description: 'Graphics & video editing.' },
+  { name: 'Git / GitHub', category: 'soft', subCategory: 'Tools', iconName: 'GitBranch', level: 5, description: 'Version control & collaboration.' },
+];
+
