@@ -3,8 +3,6 @@ export default function TechMarquee() {
     'C# & ASP.NET Core',
     'React & TypeScript',
     'SQL Server & MySQL',
-    'Java & Android SDK',
-    'Firebase',
     'Data Annotation & Excel',
     'IT & Networking',
     'Photoshop & Premiere Pro',

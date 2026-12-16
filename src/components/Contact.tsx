@@ -60,7 +60,7 @@ export default function Contact() {
           </h2>
 
           <p className="mt-4 text-slate-300/90 text-sm sm:text-base leading-relaxed">
-            Open to backend and Android developer roles in Addis Ababa or remote. Reach out directly or send a note.
+            Open to backend and software developer roles in Addis Ababa or remote. Reach out directly or send a note.
           </p>
 
           <div className="mt-8 space-y-3">

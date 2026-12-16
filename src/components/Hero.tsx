@@ -1,6 +1,8 @@
 import { useState, MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, FileText } from 'lucide-react';
+import VenomButton from './VenomButton';
+import ParticlePortrait from './ParticlePortrait';
 
 interface HeroProps {
   onOpenCV: () => void;
@@ -100,27 +102,32 @@ function DevStackIcons({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function MobileDataMediaIcons({ reducedMotion }: { reducedMotion: boolean }) {
+function DataMediaToolsIcons({ reducedMotion }: { reducedMotion: boolean }) {
   const items = [
     {
-      name: 'Android SDK & Java',
+      name: 'Git & GitHub',
       delay: 0.06,
       node: (
-        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#16a34a] to-[#14532d] border border-emerald-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(22,163,74,0.35)]">
-          <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#a3e635]" fill="currentColor">
-            <path d="M17.52 9.21l1.24-2.14a.44.44 0 00-.16-.6.44.44 0 00-.6.16l-1.26 2.18a7.47 7.47 0 00-9.48 0L6 6.63a.44.44 0 00-.6-.16.44.44 0 00-.16.6l1.24 2.14A7.2 7.2 0 003.5 15h17a7.2 7.2 0 00-2.98-5.79zM8.5 12.75a.85.85 0 110-1.7.85.85 0 010 1.7zm7 0a.85.85 0 110-1.7.85.85 0 010 1.7z" />
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#f97316] to-[#9a3412] border border-orange-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(249,115,22,0.35)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="6" y1="3" x2="6" y2="15" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <path d="M18 9a9 9 0 0 1-9 9" />
           </svg>
         </div>
       ),
     },
     {
-      name: 'Firebase',
+      name: 'IT & Networking',
       delay: 0.14,
       node: (
-        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2a1a06] to-[#140d04] border border-amber-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(245,158,11,0.28)]">
-          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
-            <path d="M5.5 17.5L7.6 4.4c.1-.7 1-.9 1.4-.3l2.6 4.7 3.1-3.4c.4-.5 1.2-.3 1.4.4L18.5 17.5 12 21l-6.5-3.5z" fill="#FFCA28" />
-            <path d="M5.5 17.5L12 21l6.5-3.5-3.8-8.1-9.2 8.1z" fill="#F57C00" />
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0f766e] to-[#042f2e] border border-teal-400/35 flex items-center justify-center shadow-[0_6px_18px_rgba(20,184,166,0.3)]">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 text-teal-300" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="3" width="20" height="8" rx="2" />
+            <rect x="2" y="13" width="20" height="8" rx="2" />
+            <line x1="6" y1="7" x2="6.01" y2="7" />
+            <line x1="6" y1="17" x2="6.01" y2="17" />
           </svg>
         </div>
       ),
@@ -275,24 +282,18 @@ export default function Hero({ onOpenCV, profilePic }: HeroProps) {
 
             <div className="mt-7 max-w-xs sm:max-w-sm">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-400">
-                Backend &amp; Android Developer
+                Backend &amp; Software Developer
               </p>
               <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-                I architect tested C# &amp; ASP.NET Core APIs, then ship localized Android apps and clean web interfaces.
+                I architect tested C# &amp; ASP.NET Core APIs, design SQL databases, and ship fast React interfaces.
               </p>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <motion.button
-                type="button"
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                onClick={() => handleScrollTo('projects')}
-                className="group px-6 py-3 bg-amber-400 hover:bg-amber-300 text-[#040711] text-[11px] font-extrabold tracking-[0.16em] uppercase rounded-full transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-[0_10px_30px_rgba(245,158,11,0.28)]"
-              >
+              <VenomButton onClick={() => handleScrollTo('projects')}>
                 <span>View My Work</span>
                 <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-              </motion.button>
+              </VenomButton>
 
               <button
                 type="button"
@@ -342,24 +343,22 @@ export default function Hero({ onOpenCV, profilePic }: HeroProps) {
                 aria-hidden="true"
               />
 
-              {/* Feathered Transparent Portrait */}
+              {/* Interactive Particle Portrait Cutout */}
               <div
                 style={{
                   transform: `translate3d(${offsetX}px, ${offsetY}px, 0)`,
                 }}
-                className="relative z-10 w-full h-full hero-photo-feather overflow-hidden transition-transform duration-300 ease-out"
+                className="relative z-10 w-full h-full overflow-hidden transition-transform duration-300 ease-out"
               >
-                <img
-                  src={profilePic}
-                  alt="Raji Kumsa — Backend and Android Developer"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                <ParticlePortrait
+                  profilePic={profilePic}
+                  alt="Raji Kumsa — Backend and Software Developer"
                 />
               </div>
             </motion.div>
           </motion.div>
 
-          {/* RIGHT WING: Monumental Amber Headline + Mobile, Data & Media Icons */}
+          {/* RIGHT WING: Monumental Amber Headline + Data, IT & Media Icons */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
@@ -376,10 +375,10 @@ export default function Hero({ onOpenCV, profilePic }: HeroProps) {
             </div>
 
             <span className="mt-8 mb-3 block text-[11px] font-bold tracking-[0.22em] uppercase text-amber-400">
-              Mobile, Data &amp; Media
+              Data, IT &amp; Media
             </span>
 
-            <MobileDataMediaIcons reducedMotion={shouldReduceMotion} />
+            <DataMediaToolsIcons reducedMotion={shouldReduceMotion} />
           </motion.div>
         </div>
       </div>

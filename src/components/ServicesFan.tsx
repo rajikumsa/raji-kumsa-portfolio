@@ -1,70 +1,68 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Server, Database, Smartphone, Box } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, Server, Database, Code2, Layers, Network, Minimize2, Maximize2 } from 'lucide-react';
+import VenomButton from './VenomButton';
 
-interface CapabilityCard {
+interface ArchitectureLayer {
   id: string;
   number: string;
-  titleLines: [string, string];
-  tagline: string;
+  title: string;
+  subtitle: string;
   stack: string;
-  variant: 'cobalt' | 'amber';
+  accent: 'amber' | 'cobalt';
   icon: typeof Server;
-  desktopTransform: string;
   targetSection: string;
 }
 
-const CAPABILITIES: CapabilityCard[] = [
+const LAYERS: ArchitectureLayer[] = [
+  {
+    id: 'frontend',
+    number: '01',
+    title: 'Frontend & Web UI',
+    subtitle: 'Responsive, typed interfaces built for clarity and speed.',
+    stack: 'React · TypeScript · HTML/CSS/JS',
+    accent: 'cobalt',
+    icon: Code2,
+    targetSection: 'projects',
+  },
   {
     id: 'backend',
-    number: '01',
-    titleLines: ['Backend', 'APIs'],
-    tagline: 'Clean RESTful services & architecture',
-    stack: 'C# · ASP.NET Core · REST APIs',
-    variant: 'cobalt',
-    icon: Server,
-    desktopTransform: 'rotate(-10deg) translateY(26px)',
-    targetSection: 'projects',
-  },
-  {
-    id: 'database',
     number: '02',
-    titleLines: ['Data &', 'Databases'],
-    tagline: 'Relational schemas, cleaning & analysis',
-    stack: 'SQL Server · MySQL · Excel',
-    variant: 'amber',
-    icon: Database,
-    desktopTransform: 'rotate(-3.5deg) translateY(4px)',
+    title: 'Backend & REST APIs',
+    subtitle: 'Clean architecture, endpoint validation, and xUnit testing.',
+    stack: 'C# · ASP.NET Core · REST · xUnit',
+    accent: 'amber',
+    icon: Server,
     targetSection: 'projects',
   },
   {
-    id: 'android',
+    id: 'data',
     number: '03',
-    titleLines: ['Android', 'Mobile'],
-    tagline: 'Native apps with real-time cloud sync',
-    stack: 'Java · Android SDK · Firebase',
-    variant: 'cobalt',
-    icon: Smartphone,
-    desktopTransform: 'rotate(3.5deg) translateY(4px)',
-    targetSection: 'projects',
+    title: 'Databases & Data',
+    subtitle: 'Normalized schemas, query tuning, cleaning & Excel analysis.',
+    stack: 'SQL Server · MySQL · Excel',
+    accent: 'cobalt',
+    icon: Database,
+    targetSection: 'stack',
   },
   {
-    id: 'frontend-media',
+    id: 'it-media',
     number: '04',
-    titleLines: ['Web &', 'Media'],
-    tagline: 'Modern interfaces, design & video editing',
-    stack: 'React · TypeScript · Premiere Pro',
-    variant: 'amber',
-    icon: Box,
-    desktopTransform: 'rotate(10deg) translateY(26px)',
+    title: 'IT, Git & Media',
+    subtitle: 'Networking support, version control & visual production.',
+    stack: 'Networking · Git · Premiere · Photoshop',
+    accent: 'amber',
+    icon: Network,
     targetSection: 'stack',
   },
 ];
 
 export default function ServicesFan() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [isExploded, setIsExploded] = useState(true);
+  const [activeId, setActiveId] = useState<string>('backend');
+  const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const scrollToProjects = (sectionId: string) => {
+  const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
       window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
@@ -74,160 +72,237 @@ export default function ServicesFan() {
   return (
     <section
       id="capabilities"
-      className="py-24 bg-[#040711] relative border-t border-white/[0.08] overflow-hidden"
+      className="py-20 bg-[#040711] relative border-t border-white/[0.08] overflow-hidden text-left"
     >
-      {/* Subtle cobalt ambient radial behind the card fan */}
+      {/* Subtle cobalt ambient radial */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[420px] rounded-full bg-blue-600/15 blur-[130px]"
+        className="pointer-events-none absolute left-1/4 top-1/2 -translate-y-1/2 w-[560px] h-[420px] rounded-full bg-blue-600/15 blur-[130px]"
         aria-hidden="true"
       />
 
-      <div className="max-w-[1320px] mx-auto px-6 relative z-10 text-center">
+      <div className="max-w-[1220px] mx-auto px-6 relative z-10">
         {/* Editorial Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
-          <span className="block text-xs font-bold tracking-[0.22em] uppercase text-amber-400 mb-3">
-            Capabilities
-          </span>
-          <h2 className="leading-none">
-            <span className="block font-editorial-italic text-white text-4xl sm:text-5xl lg:text-[64px]">
-              from resilient APIs
+          <div>
+            <span className="block text-xs font-bold tracking-[0.22em] uppercase text-amber-400 mb-3">
+              Capabilities &amp; Architecture
             </span>
-            <span className="block font-condensed-display text-amber-400 text-6xl sm:text-8xl lg:text-[116px] leading-[0.9] mt-1">
-              To Mobile Apps
-            </span>
-          </h2>
+            <h2 className="leading-none">
+              <span className="block font-editorial-italic text-white text-4xl sm:text-5xl">
+                from resilient APIs
+              </span>
+              <span className="block font-condensed-display text-amber-400 text-6xl sm:text-7xl lg:text-[84px] leading-[0.9] mt-1">
+                To Full Systems
+              </span>
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsExploded((prev) => !prev)}
+            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0b1020] hover:bg-[#11182d] border border-amber-400/40 text-xs font-bold uppercase tracking-[0.14em] text-amber-300 transition-colors cursor-pointer shrink-0"
+          >
+            {isExploded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            <span>{isExploded ? 'Assemble Stack' : 'Explode View'}</span>
+          </button>
         </motion.div>
 
-        {/* Desktop Interactive Fanned Card Deck */}
-        <div className="hidden lg:flex items-center justify-center mt-14 mb-16 h-[340px] relative">
-          <div className="flex items-center justify-center -space-x-6">
-            {CAPABILITIES.map((card, index) => {
-              const Icon = card.icon;
-              const isHovered = hoveredId === card.id;
-              const isCobalt = card.variant === 'cobalt';
+        {/* 2-Column Interactive Exploded View + Capability Inspector */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Interactive 3D Isometric Exploded View Stage */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative h-[360px] sm:h-[400px] rounded-3xl bg-[#0b1020]/70 border border-white/[0.08] flex items-center justify-center overflow-hidden select-none"
+          >
+            {/* Subtle CAD Grid Backdrop */}
+            <div className="absolute inset-0 hero-grid-bg opacity-60 pointer-events-none" aria-hidden="true" />
 
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  onMouseEnter={() => setHoveredId(card.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onFocus={() => setHoveredId(card.id)}
-                  onBlur={() => setHoveredId(null)}
-                  onClick={() => scrollToProjects(card.targetSection)}
-                  style={{
-                    transform: isHovered
-                      ? 'rotate(0deg) translateY(-22px) scale(1.05)'
-                      : card.desktopTransform,
-                    zIndex: isHovered ? 40 : 10 + index,
-                  }}
-                  className={`w-[255px] h-[310px] rounded-3xl p-6 text-left flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-[0_24px_50px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 ${
-                    isCobalt
-                      ? 'bg-gradient-to-br from-[#162b63] via-[#0f1d45] to-[#0a132e] text-white border border-blue-400/25'
-                      : 'bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-[#040711] border border-amber-200/60'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`text-xs font-bold tracking-[0.16em] tabular-nums ${
-                          isCobalt ? 'text-amber-300' : 'text-[#040711]/75'
-                        }`}
-                      >
-                        {card.number}
-                      </span>
-                      <Icon
-                        size={20}
-                        className={isCobalt ? 'text-amber-300' : 'text-[#040711]'}
-                      />
-                    </div>
+            {/* Vertical Dashed Alignment Rails (visible when exploded) */}
+            <motion.div
+              animate={{ opacity: isExploded ? 0.55 : 0 }}
+              transition={{ duration: 0.35 }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              aria-hidden="true"
+            >
+              <div className="w-[210px] sm:w-[250px] h-[250px] border-x border-dashed border-amber-400/35 relative">
+                {!shouldReduceMotion && isExploded && (
+                  <>
+                    <motion.span
+                      animate={{ y: [0, 240, 0] }}
+                      transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute -left-[3px] top-0 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"
+                    />
+                    <motion.span
+                      animate={{ y: [240, 0, 240] }}
+                      transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute -right-[3px] top-0 w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"
+                    />
+                  </>
+                )}
+              </div>
+            </motion.div>
 
-                    <h3 className="font-condensed-display text-[42px] leading-[0.94] mt-5">
-                      <span className="block">{card.titleLines[0]}</span>
-                      <span className="block">{card.titleLines[1]}</span>
-                    </h3>
+            {/* Perspective 3D Isometric Layer Stack */}
+            <div
+              className="relative w-[250px] sm:w-[300px] h-[240px] flex items-center justify-center"
+              style={{ perspective: '1100px' }}
+            >
+              {LAYERS.map((layer, index) => {
+                const Icon = layer.icon;
+                const isActive = activeId === layer.id;
+                const isAmber = layer.accent === 'amber';
 
-                    <p
-                      className={`text-xs leading-relaxed mt-3 font-medium ${
-                        isCobalt ? 'text-slate-200/90' : 'text-[#040711]/80'
-                      }`}
-                    >
-                      {card.tagline}
-                    </p>
-                  </div>
+                // Vertical exploded separation vs compact assembled stack
+                const explodedY = (index - 1.5) * 66;
+                const stackedY = (index - 1.5) * 14;
+                const targetY = isExploded ? explodedY : stackedY;
+                const hoverLift = isActive ? -6 : 0;
 
-                  <div
-                    className={`pt-4 border-t text-[11px] font-semibold tracking-wide ${
-                      isCobalt
-                        ? 'border-white/15 text-amber-300'
-                        : 'border-[#040711]/15 text-[#040711]'
+                return (
+                  <motion.button
+                    key={layer.id}
+                    type="button"
+                    onMouseEnter={() => setActiveId(layer.id)}
+                    onFocus={() => setActiveId(layer.id)}
+                    onClick={() => setActiveId(layer.id)}
+                    animate={{
+                      y: targetY + hoverLift,
+                      scale: isActive ? 1.05 : 1,
+                      rotateX: 46,
+                      rotateZ: -20,
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 220,
+                      damping: 24,
+                      delay: isExploded ? index * 0.04 : (3 - index) * 0.03,
+                    }}
+                    style={{
+                      zIndex: 20 - index + (isActive ? 10 : 0),
+                      transformStyle: 'preserve-3d',
+                    }}
+                    className={`absolute w-[220px] sm:w-[250px] h-[112px] rounded-2xl px-4 py-3 text-left flex flex-col justify-between cursor-pointer transition-colors duration-200 shadow-[0_18px_36px_rgba(0,0,0,0.65)] border ${
+                      isActive
+                        ? isAmber
+                          ? 'bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-[#040711] border-amber-200 shadow-[0_0_32px_rgba(245,158,11,0.4)]'
+                          : 'bg-gradient-to-br from-[#1e3a8a] via-[#172554] to-[#0b132b] text-white border-sky-400/70 shadow-[0_0_32px_rgba(56,189,248,0.35)]'
+                        : isAmber
+                          ? 'bg-[#171c2e]/95 text-white border-amber-400/35 hover:border-amber-400'
+                          : 'bg-[#0e1528]/95 text-white border-blue-400/30 hover:border-sky-400'
                     }`}
                   >
-                    {card.stack}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`text-[10px] font-extrabold tracking-[0.16em] uppercase tabular-nums ${
+                          isActive && isAmber ? 'text-[#040711]/80' : 'text-amber-400'
+                        }`}
+                      >
+                        Layer {layer.number}
+                      </span>
+                      <Icon
+                        size={15}
+                        className={isActive && isAmber ? 'text-[#040711]' : 'text-amber-400'}
+                      />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold leading-tight">{layer.title}</p>
+                      <p
+                        className={`text-[10px] font-medium truncate mt-0.5 ${
+                          isActive && isAmber ? 'text-[#040711]/75' : 'text-slate-400'
+                        }`}
+                      >
+                        {layer.stack}
+                      </p>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
 
-        {/* Mobile / Tablet 2x2 Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 mb-10 lg:hidden text-left">
-          {CAPABILITIES.map((card) => {
-            const Icon = card.icon;
-            const isCobalt = card.variant === 'cobalt';
-            return (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => scrollToProjects(card.targetSection)}
-                className={`rounded-2xl p-5 flex flex-col justify-between min-h-[210px] transition-transform duration-200 active:scale-[0.98] cursor-pointer ${
-                  isCobalt
-                    ? 'bg-gradient-to-br from-[#162b63] to-[#0a132e] text-white border border-blue-400/25'
-                    : 'bg-gradient-to-br from-amber-300 to-amber-500 text-[#040711] border border-amber-200/60'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-[0.14em] tabular-nums opacity-80">
-                      {card.number}
-                    </span>
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="font-condensed-display text-3xl leading-[0.95] mt-3">
-                    {card.titleLines[0]} {card.titleLines[1]}
-                  </h3>
-                  <p className="text-xs mt-2 opacity-85">{card.tagline}</p>
-                </div>
-                <div
-                  className={`pt-3 mt-4 border-t text-[11px] font-semibold ${
-                    isCobalt ? 'border-white/15 text-amber-300' : 'border-[#040711]/15 text-[#040711]'
+            {/* Bottom Corner Mode Indicator */}
+            <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[11px] text-slate-400 pointer-events-none">
+              <span className="inline-flex items-center gap-1.5">
+                <Layers size={12} className="text-amber-400" />
+                <span>{isExploded ? 'Exploded View · 4 Layers' : 'Assembled System'}</span>
+              </span>
+              <span className="text-amber-300 font-medium">Hover or click a layer</span>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Synchronized Architectural Capability Rows */}
+          <div className="lg:col-span-6 space-y-3">
+            {LAYERS.map((layer, index) => {
+              const Icon = layer.icon;
+              const isSelected = activeId === layer.id;
+
+              return (
+                <motion.div
+                  key={layer.id}
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  onMouseEnter={() => {
+                    setActiveId(layer.id);
+                    if (!isExploded) setIsExploded(true);
+                  }}
+                  onClick={() => {
+                    setActiveId(layer.id);
+                    if (!isExploded) setIsExploded(true);
+                  }}
+                  className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#0b1020] border-amber-400/60 shadow-[0_12px_30px_rgba(37,99,235,0.14)]'
+                      : 'bg-[#0b1020]/50 border-white/[0.08] hover:border-white/25'
                   }`}
                 >
-                  {card.stack}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isSelected
+                            ? 'bg-amber-400 text-[#040711]'
+                            : 'bg-white/[0.04] border border-white/[0.08] text-amber-400'
+                        }`}
+                      >
+                        <Icon size={18} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-bold text-amber-400 tabular-nums">
+                            {layer.number}
+                          </span>
+                          <h3 className="text-base font-bold text-white">{layer.title}</h3>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-300/90 mt-1">
+                          {layer.subtitle}
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-400 mt-1.5">
+                          {layer.stack}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
 
-        {/* Summary & Action */}
-        <div className="max-w-xl mx-auto">
-          <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed">
-            From database design and unit-tested C# APIs to responsive native Android apps, I build complete software systems ready for production.
-          </p>
-          <button
-            onClick={() => scrollToProjects('projects')}
-            className="mt-6 inline-flex items-center gap-2.5 px-6 py-3 bg-amber-400 hover:bg-amber-300 text-[#040711] text-xs font-bold uppercase tracking-[0.12em] rounded-xl transition-all duration-200 cursor-pointer shadow-[0_12px_34px_rgba(245,158,11,0.22)] hover:-translate-y-0.5 group"
-          >
-            <span>See Selected Work</span>
-            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-          </button>
+            <div className="pt-3">
+              <VenomButton onClick={() => scrollToSection('projects')}>
+                <span>See Selected Work</span>
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </VenomButton>
+            </div>
+          </div>
         </div>
       </div>
     </section>

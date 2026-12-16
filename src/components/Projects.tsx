@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   Github,
@@ -6,134 +6,105 @@ import {
   Eye,
   X,
   Server,
-  Smartphone,
   Globe,
   Database,
   ShieldCheck,
-  Activity,
   Code2,
   Sparkles,
   Cpu,
   Layers,
   CheckCircle2,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  LayoutGrid,
+  Orbit,
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data';
 import { Project } from '../types';
 
-function CompactProjectIcon({
-  projectId,
+interface SpiralSlide {
+  id: string;
+  project: Project;
+  number: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  stack: string;
+  kind: 'api' | 'web' | 'game' | 'architecture' | 'database' | 'testing';
+}
+
+function SlideAnimatedIcon({
+  kind,
   reducedMotion,
 }: {
-  projectId: string;
+  kind: SpiralSlide['kind'];
   reducedMotion: boolean;
 }) {
-  if (projectId === 'dormitory-api') {
+  if (kind === 'api' || kind === 'architecture') {
     return (
-      <div
-        className="relative w-14 h-14 rounded-2xl bg-[#040711] border border-amber-400/35 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_20px_rgba(245,158,11,0.12)]"
-        title="REST API → Database & Tests"
-      >
+      <div className="relative w-12 h-12 rounded-xl bg-[#040711] border border-amber-400/40 flex items-center justify-center shrink-0 overflow-hidden">
         {!reducedMotion && (
           <motion.span
-            animate={{ opacity: [0.2, 0.7, 0.2], scale: [0.95, 1.05, 0.95] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.22),transparent_70%)] pointer-events-none"
+            animate={{ opacity: [0.2, 0.7, 0.2] }}
+            transition={{ duration: 2.2, repeat: Infinity }}
+            className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.22),transparent_70%)]"
           />
         )}
-        <div className="relative z-10 flex flex-col items-center gap-1">
-          <Server size={18} className="text-amber-400" />
-          <div className="flex items-center gap-1">
-            <motion.span
-              animate={reducedMotion ? undefined : { opacity: [0.3, 1, 0.3] }}
-              transition={{ duration: 1.4, repeat: Infinity }}
-              className="w-1.5 h-1.5 rounded-full bg-amber-400"
-            />
-            <Database size={11} className="text-sky-400" />
-          </div>
-        </div>
+        {kind === 'api' ? (
+          <Server size={19} className="text-amber-400 relative z-10" />
+        ) : (
+          <Layers size={19} className="text-amber-400 relative z-10" />
+        )}
       </div>
     );
   }
 
-  if (projectId === 'fitness-app') {
+  if (kind === 'database' || kind === 'testing') {
     return (
-      <div
-        className="relative w-14 h-14 rounded-2xl bg-[#040711] border border-emerald-400/35 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_20px_rgba(52,211,153,0.12)]"
-        title="Android Mobile App + Live Sync"
-      >
-        {!reducedMotion && (
-          <motion.span
-            animate={{ scale: [0.75, 1.35], opacity: [0.55, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-            className="absolute w-9 h-9 rounded-full border border-emerald-400/50 pointer-events-none"
-          />
+      <div className="relative w-12 h-12 rounded-xl bg-[#040711] border border-sky-400/40 flex items-center justify-center shrink-0 overflow-hidden">
+        {kind === 'database' ? (
+          <Database size={19} className="text-sky-400" />
+        ) : (
+          <ShieldCheck size={19} className="text-emerald-400" />
         )}
-        <div className="relative z-10 flex flex-col items-center">
-          <Smartphone size={20} className="text-amber-400" />
-          <motion.div
-            animate={reducedMotion ? undefined : { scale: [1, 1.25, 1] }}
-            transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-            className="-mt-3.5"
-          >
-            <Activity size={10} className="text-emerald-400" />
-          </motion.div>
-        </div>
       </div>
     );
   }
 
-  if (projectId === 'raji-portfolio') {
+  if (kind === 'web') {
     return (
-      <div
-        className="relative w-14 h-14 rounded-2xl bg-[#040711] border border-sky-400/35 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_20px_rgba(56,189,248,0.12)]"
-        title="React & Motion Web App"
-      >
+      <div className="relative w-12 h-12 rounded-xl bg-[#040711] border border-sky-400/40 flex items-center justify-center shrink-0 overflow-hidden">
         <motion.div
           animate={reducedMotion ? undefined : { rotate: 360 }}
           transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-1.5 rounded-xl border border-dashed border-sky-400/25 pointer-events-none"
+          className="absolute inset-1 rounded-lg border border-dashed border-sky-400/25 pointer-events-none"
         />
-        <div className="relative z-10 flex items-center justify-center">
-          <Globe size={20} className="text-sky-400" />
-          <motion.div
-            animate={reducedMotion ? undefined : { scale: [0.9, 1.2, 0.9], opacity: [0.7, 1, 0.7] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-1.5 -right-2 text-amber-400"
-          >
-            <Sparkles size={11} />
-          </motion.div>
-        </div>
+        <Globe size={19} className="text-sky-400 relative z-10" />
       </div>
     );
   }
 
-  // Ping Pong 2D Game: live animated mini Pong court inside the 56x56 icon
   return (
-    <div
-      className="relative w-14 h-14 rounded-2xl bg-[#040711] border border-white/20 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_20px_rgba(37,99,235,0.14)]"
-      title="60 FPS Physics Ping Pong"
-    >
-      <div className="relative w-10 h-8 flex items-center justify-between px-1">
+    <div className="relative w-12 h-12 rounded-xl bg-[#040711] border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+      <div className="relative w-9 h-7 flex items-center justify-between px-1">
         <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 border-l border-dashed border-white/15" />
         <motion.div
-          animate={reducedMotion ? undefined : { y: [-6, 6, -6] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-1 h-3.5 rounded-full bg-amber-400"
+          animate={reducedMotion ? undefined : { y: [-5, 5, -5] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-1 h-3 rounded-full bg-amber-400"
         />
         <motion.div
-          animate={
-            reducedMotion
-              ? undefined
-              : { x: [-11, 11, -11], y: [-6, 6, -3, -6] }
-          }
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
-          className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]"
+          animate={reducedMotion ? undefined : { x: [-9, 9, -9], y: [-5, 5, -2, -5] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+          className="w-1.5 h-1.5 rounded-full bg-white"
         />
         <motion.div
-          animate={reducedMotion ? undefined : { y: [6, -6, 6] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-1 h-3.5 rounded-full bg-sky-400"
+          animate={reducedMotion ? undefined : { y: [5, -5, 5] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-1 h-3 rounded-full bg-sky-400"
         />
       </div>
     </div>
@@ -142,29 +113,128 @@ function CompactProjectIcon({
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [viewMode, setViewMode] = useState<'spiral' | 'grid'>('spiral');
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isAutoPlay, setIsAutoPlay] = useState<boolean>(true);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
 
-  const categories = ['All', 'Backend', 'Mobile', 'Web', 'Experiments'];
+  const categories = ['All', 'Backend', 'Web', 'Experiments'];
 
-  const filteredProjects = PROJECTS_DATA.filter((proj) => {
+  const apiProject = PROJECTS_DATA.find((p) => p.id === 'dormitory-api') ?? PROJECTS_DATA[0];
+  const webProject = PROJECTS_DATA.find((p) => p.id === 'raji-portfolio') ?? PROJECTS_DATA[1] ?? PROJECTS_DATA[0];
+  const gameProject = PROJECTS_DATA.find((p) => p.id === 'ping-pong') ?? PROJECTS_DATA[2] ?? PROJECTS_DATA[0];
+
+  const allSlides: SpiralSlide[] = [
+    {
+      id: 'slide-api',
+      project: apiProject,
+      number: '01',
+      tag: 'Backend API',
+      title: apiProject.title,
+      subtitle: apiProject.description,
+      stack: 'C# · ASP.NET Core · REST',
+      kind: 'api',
+    },
+    {
+      id: 'slide-web',
+      project: webProject,
+      number: '02',
+      tag: 'Web App',
+      title: webProject.title,
+      subtitle: webProject.description,
+      stack: 'React · TypeScript · Motion',
+      kind: 'web',
+    },
+    {
+      id: 'slide-game',
+      project: gameProject,
+      number: '03',
+      tag: 'Experiments',
+      title: gameProject.title,
+      subtitle: gameProject.description,
+      stack: 'Python · Pygame · Physics',
+      kind: 'game',
+    },
+    {
+      id: 'slide-arch',
+      project: apiProject,
+      number: '04',
+      tag: 'Backend Architecture',
+      title: 'Clean Architecture & Unit of Work',
+      subtitle: 'Repository isolation separating domain entities, EF Core DbContext, and REST controllers.',
+      stack: 'Clean Architecture · EF Core',
+      kind: 'architecture',
+    },
+    {
+      id: 'slide-sql',
+      project: apiProject,
+      number: '05',
+      tag: 'Backend Testing',
+      title: 'Automated xUnit & Moq Test Suite',
+      subtitle: 'Unit & integration verification with sanitized queries and full Swagger OpenAPI docs.',
+      stack: 'xUnit · Moq · SQL Server',
+      kind: 'testing',
+    },
+    {
+      id: 'slide-cv',
+      project: webProject,
+      number: '06',
+      tag: 'Web UI System',
+      title: 'Interactive CV & Visual Modules',
+      subtitle: '60fps interactive 3D architecture views, particle effects, and print-ready resume export.',
+      stack: 'Tailwind · Vite · Motion',
+      kind: 'database',
+    },
+  ];
+
+  const visibleSlides = allSlides.filter((slide) => {
     if (selectedCategory === 'All') return true;
-    return proj.category === selectedCategory;
+    return slide.project.category === selectedCategory;
   });
+
+  const safeIndex = visibleSlides.length > 0 ? activeIndex % visibleSlides.length : 0;
+  const focusedSlide = visibleSlides[safeIndex] ?? visibleSlides[0];
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    if (viewMode !== 'spiral' || !isAutoPlay || isHovered || shouldReduceMotion || visibleSlides.length <= 1) {
+      return;
+    }
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % visibleSlides.length);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, [viewMode, isAutoPlay, isHovered, shouldReduceMotion, visibleSlides.length]);
+
+  const handleStep = (dir: -1 | 1) => {
+    if (visibleSlides.length === 0) return;
+    setActiveIndex((prev) => (prev + dir + visibleSlides.length) % visibleSlides.length);
+  };
 
   return (
     <section
       id="projects"
       className="py-16 bg-[#040711] relative border-t border-white/[0.08] text-left overflow-hidden"
     >
+      {/* Ambient Radial Aura */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[360px] rounded-full bg-blue-600/12 blur-[130px]"
+        aria-hidden="true"
+      />
+
       <div className="max-w-[1220px] mx-auto px-6 relative z-10">
-        {/* Compact Header + Animated Sliding Tabs */}
+        {/* Header + Filter Tabs + Spiral/Grid Toggle */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8"
+          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8"
         >
           <div>
             <span className="block text-xs font-bold tracking-[0.22em] uppercase text-amber-400 mb-2">
@@ -180,93 +250,277 @@ export default function Projects() {
             </h2>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0b1020] border border-white/[0.08] rounded-xl self-start md:self-auto">
-            {categories.map((cat) => {
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    isActive ? 'text-[#040711]' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="projectsFilterActive"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-amber-400 rounded-lg"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+            {/* Category Filter Tabs */}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#0b1020] border border-white/[0.08] rounded-xl">
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isActive ? 'text-[#040711]' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projectsFilterActive"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 bg-amber-400 rounded-lg"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Spiral / Grid View Toggle */}
+            <div className="inline-flex items-center gap-1 p-1 bg-[#0b1020] border border-white/[0.08] rounded-xl">
+              <button
+                type="button"
+                onClick={() => setViewMode('spiral')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  viewMode === 'spiral' ? 'bg-amber-400 text-[#040711]' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Orbit size={13} />
+                <span>Spiral</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  viewMode === 'grid' ? 'bg-amber-400 text-[#040711]' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <LayoutGrid size={13} />
+                <span>Grid</span>
+              </button>
+            </div>
           </div>
         </motion.div>
 
-        {/* Compact 2x2 Project Cards */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((proj, index) => {
-              const numberLabel = String(index + 1).padStart(2, '0');
+        {viewMode === 'spiral' ? (
+          <div>
+            {/* Interactive 3D Spiral Gallery Stage */}
+            <div
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="relative h-[340px] sm:h-[370px] w-full flex items-center justify-center overflow-hidden rounded-3xl bg-[#070b18]/65 border border-white/[0.07]"
+              style={{ perspective: '1300px' }}
+            >
+              {/* Faint Helical Orbit Track Arc */}
+              <div
+                className="pointer-events-none absolute w-[680px] h-[220px] rounded-full border border-dashed border-amber-400/20 -rotate-6"
+                aria-hidden="true"
+              />
 
-              return (
+              {/* 3D Spiral Cards */}
+              <div className="relative w-full h-full flex items-center justify-center [transform-style:preserve-3d]">
+                {visibleSlides.map((slide, index) => {
+                  const total = visibleSlides.length;
+                  let delta = index - safeIndex;
+                  if (delta > total / 2) delta -= total;
+                  if (delta < -total / 2) delta += total;
+
+                  const absDelta = Math.abs(delta);
+                  const isFront = delta === 0;
+                  const isHidden = absDelta > 2;
+
+                  return (
+                    <motion.div
+                      key={slide.id}
+                      onClick={() => {
+                        if (isFront) {
+                          setActiveProject(slide.project);
+                        } else {
+                          setActiveIndex(index);
+                        }
+                      }}
+                      animate={{
+                        x: delta * 215,
+                        y: delta * 34,
+                        z: -absDelta * 130,
+                        rotateY: delta * -22,
+                        rotateZ: delta * 3,
+                        scale: Math.max(0.68, 1 - absDelta * 0.14),
+                        opacity: isHidden ? 0 : Math.max(0.32, 1 - absDelta * 0.28),
+                      }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 240,
+                        damping: 26,
+                      }}
+                      style={{
+                        zIndex: 30 - absDelta * 6,
+                        pointerEvents: isHidden ? 'none' : 'auto',
+                      }}
+                      className={`absolute w-[275px] sm:w-[325px] rounded-2xl p-5 cursor-pointer select-none border transition-colors duration-200 ${
+                        isFront
+                          ? 'bg-[#0b1020] border-amber-400/70 shadow-[0_24px_60px_rgba(37,99,235,0.28)]'
+                          : 'bg-[#090e1c]/95 border-white/[0.09] hover:border-amber-400/40'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <SlideAnimatedIcon kind={slide.kind} reducedMotion={shouldReduceMotion} />
+                        <div className="min-w-0 flex-1">
+                          <span className="text-[11px] font-bold tracking-[0.14em] uppercase text-amber-400 block">
+                            {slide.number} · {slide.tag}
+                          </span>
+                          <h3 className="text-base sm:text-lg font-bold text-white leading-snug mt-0.5 line-clamp-1">
+                            {slide.title}
+                          </h3>
+                          <p className="text-[11px] font-medium text-slate-400 mt-0.5 truncate">
+                            {slide.stack}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="mt-3.5 text-xs sm:text-sm text-slate-300/90 leading-relaxed line-clamp-2">
+                        {slide.subtitle}
+                      </p>
+
+                      <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          {slide.project.githubUrl && (
+                            <a
+                              href={slide.project.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-white/[0.06] hover:bg-white text-white hover:text-[#040711] text-[11px] font-semibold rounded-md transition-colors"
+                            >
+                              <Github size={12} />
+                              <span>Code</span>
+                            </a>
+                          )}
+                          {slide.project.liveDemoUrl && (
+                            <a
+                              href={slide.project.liveDemoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-400 hover:bg-amber-300 text-[#040711] text-[11px] font-bold rounded-md transition-colors"
+                            >
+                              <ExternalLink size={12} />
+                              <span>{slide.project.demoLabel || 'Demo'}</span>
+                            </a>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveProject(slide.project);
+                          }}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:text-amber-200 cursor-pointer"
+                        >
+                          <Eye size={13} />
+                          <span>Details</span>
+                          <ArrowUpRight size={12} />
+                        </button>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Left / Right Spiral Navigation Controls */}
+              {visibleSlides.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleStep(-1)}
+                    aria-label="Previous spiral card"
+                    className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-[#0b1020]/90 hover:bg-amber-400 text-white hover:text-[#040711] border border-white/15 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStep(1)}
+                    aria-label="Next spiral card"
+                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full bg-[#0b1020]/90 hover:bg-amber-400 text-white hover:text-[#040711] border border-white/15 flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
+
+              {/* Bottom Spiral Control Strip */}
+              <div className="absolute bottom-3.5 left-5 right-5 z-40 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5">
+                  {visibleSlides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Select ${slide.title}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === safeIndex ? 'w-6 bg-amber-400' : 'w-2 bg-white/25 hover:bg-white/50'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {visibleSlides.length > 1 && !shouldReduceMotion && (
+                  <button
+                    type="button"
+                    onClick={() => setIsAutoPlay((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0b1020]/90 border border-white/15 text-[11px] font-medium text-slate-300 hover:text-amber-300 transition-colors cursor-pointer"
+                  >
+                    {isAutoPlay ? <Pause size={11} /> : <Play size={11} />}
+                    <span>{isAutoPlay ? 'Spinning' : 'Paused'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {focusedSlide && (
+              <p className="mt-3 text-center text-xs text-slate-400">
+                Click any card to rotate the spiral · Click the front card or <span className="text-amber-400 font-semibold">Details</span> to inspect architecture
+              </p>
+            )}
+          </div>
+        ) : (
+          /* Grid View Fallback */
+          <motion.div
+            layout
+            className={`grid grid-cols-1 gap-4 ${
+              PROJECTS_DATA.filter((p) => selectedCategory === 'All' || p.category === selectedCategory).length >= 3
+                ? 'md:grid-cols-3'
+                : 'md:grid-cols-2'
+            }`}
+          >
+            {PROJECTS_DATA.filter((p) => selectedCategory === 'All' || p.category === selectedCategory).map(
+              (proj, index) => (
                 <motion.article
                   key={proj.id}
                   layout
-                  initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.32, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -3 }}
-                  className="group bg-[#0b1020] border border-white/[0.08] hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_14px_36px_rgba(37,99,235,0.16)]"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                  className="bg-[#0b1020] border border-white/[0.08] hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition-colors"
                 >
                   <div>
-                    {/* Compact Top Row: Explaining Animated Icon + Title + Stack */}
-                    <div className="flex items-start gap-4">
-                      <div
-                        onClick={() => setActiveProject(proj)}
-                        className="cursor-pointer transition-transform duration-300 group-hover:scale-105"
-                      >
-                        <CompactProjectIcon
-                          projectId={proj.id}
-                          reducedMotion={shouldReduceMotion}
-                        />
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-amber-400">
-                          <span className="tabular-nums">{numberLabel}</span>
-                          <span aria-hidden="true" className="text-white/25">·</span>
-                          <span>{proj.category}</span>
-                        </div>
-
-                        <h3 className="text-lg font-bold text-white group-hover:text-amber-300 transition-colors mt-0.5 truncate">
-                          {proj.title}
-                        </h3>
-
-                        <p className="text-[11px] font-medium text-slate-400 mt-0.5 truncate">
-                          {proj.technologies.slice(0, 4).join(' · ')}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Concise 2-Line Summary */}
-                    <p className="text-slate-300/90 text-sm leading-relaxed mt-3.5 line-clamp-2">
-                      {proj.description}
-                    </p>
+                    <span className="text-[11px] font-bold tracking-wider uppercase text-amber-400">
+                      {String(index + 1).padStart(2, '0')} · {proj.category}
+                    </span>
+                    <h3 className="text-lg font-bold text-white mt-1">{proj.title}</h3>
+                    <p className="text-xs text-slate-400 mt-0.5">{proj.technologies.slice(0, 4).join(' · ')}</p>
+                    <p className="text-sm text-slate-300/90 mt-3 line-clamp-2">{proj.description}</p>
                   </div>
-
-                  {/* Compact Footer Actions + Animated Detail Icon */}
-                  <div className="mt-4 pt-3.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="mt-4 pt-3.5 border-t border-white/[0.06] flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       {proj.githubUrl && (
                         <a
                           href={proj.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white/[0.06] hover:bg-white text-white hover:text-[#040711] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white/[0.06] hover:bg-white text-white hover:text-[#040711] text-xs font-semibold rounded-lg transition-colors"
                         >
                           <Github size={13} />
                           <span>Code</span>
@@ -277,37 +531,27 @@ export default function Projects() {
                           href={proj.liveDemoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-[#040711] text-xs font-bold rounded-lg transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-[#040711] text-xs font-bold rounded-lg transition-colors"
                         >
                           <ExternalLink size={13} />
                           <span>{proj.demoLabel || 'Demo'}</span>
                         </a>
                       )}
                     </div>
-
-                    <motion.button
+                    <button
                       type="button"
-                      whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-                      whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                       onClick={() => setActiveProject(proj)}
-                      className="group/detail inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-amber-400/15 border border-white/[0.08] hover:border-amber-400/50 text-xs font-semibold text-slate-300 hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 cursor-pointer"
                     >
-                      <Eye
-                        size={14}
-                        className="text-amber-400 transition-transform duration-300 group-hover/detail:scale-110"
-                      />
+                      <Eye size={14} />
                       <span>Details</span>
-                      <ArrowUpRight
-                        size={13}
-                        className="text-slate-400 group-hover/detail:text-amber-300 transition-transform duration-200 group-hover/detail:translate-x-0.5 group-hover/detail:-translate-y-0.5"
-                      />
-                    </motion.button>
+                    </button>
                   </div>
                 </motion.article>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+              )
+            )}
+          </motion.div>
+        )}
       </div>
 
       {/* Animated Project Details Modal */}
@@ -336,40 +580,26 @@ export default function Projects() {
                 <X size={18} />
               </button>
 
-              <div className="flex items-center gap-4 mb-5 pr-10">
-                <CompactProjectIcon
-                  projectId={activeProject.id}
-                  reducedMotion={shouldReduceMotion}
-                />
-                <div>
-                  <span className="text-xs font-bold tracking-wider uppercase text-amber-400">
-                    {activeProject.category} Project
-                  </span>
-                  <h3 className="text-2xl font-bold text-white mt-0.5">
-                    {activeProject.title}
-                  </h3>
-                </div>
+              <div className="mb-5 pr-10">
+                <span className="text-xs font-bold tracking-wider uppercase text-amber-400">
+                  {activeProject.category} Project
+                </span>
+                <h3 className="text-2xl font-bold text-white mt-0.5">
+                  {activeProject.title}
+                </h3>
               </div>
 
               <div className="space-y-5 text-sm text-slate-300">
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 }}
-                >
+                <div>
                   <h4 className="inline-flex items-center gap-1.5 text-xs uppercase font-bold tracking-wider text-slate-400 mb-1.5">
                     <Code2 size={13} className="text-amber-400" />
                     <span>Overview</span>
                   </h4>
                   <p className="leading-relaxed">{activeProject.fullDescription}</p>
-                </motion.div>
+                </div>
 
                 {activeProject.architecture && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                  >
+                  <div>
                     <h4 className="inline-flex items-center gap-1.5 text-xs uppercase font-bold tracking-wider text-slate-400 mb-1.5">
                       <Layers size={13} className="text-amber-400" />
                       <span>System Architecture</span>
@@ -377,39 +607,25 @@ export default function Projects() {
                     <p className="leading-relaxed bg-[#040711] p-4 rounded-xl border border-white/[0.08] text-xs text-slate-200">
                       {activeProject.architecture}
                     </p>
-                  </motion.div>
+                  </div>
                 )}
 
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 }}
-                >
+                <div>
                   <h4 className="inline-flex items-center gap-1.5 text-xs uppercase font-bold tracking-wider text-slate-400 mb-2">
-                    <ShieldCheck size={13} className="text-amber-400" />
+                    <Sparkles size={13} className="text-amber-400" />
                     <span>Key Capabilities</span>
                   </h4>
                   <ul className="space-y-2">
                     {activeProject.features.map((feat, idx) => (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.18 + idx * 0.04 }}
-                        className="flex items-start gap-2.5 text-xs text-slate-300"
-                      >
+                      <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
                         <CheckCircle2 size={14} className="text-amber-400 shrink-0 mt-0.5" />
                         <span>{feat}</span>
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.22 }}
-                >
+                <div>
                   <h4 className="inline-flex items-center gap-1.5 text-xs uppercase font-bold tracking-wider text-slate-400 mb-1.5">
                     <Cpu size={13} className="text-amber-400" />
                     <span>Technologies</span>
@@ -417,7 +633,7 @@ export default function Projects() {
                   <p className="text-xs text-amber-300 font-medium">
                     {activeProject.technologies.join(' · ')}
                   </p>
-                </motion.div>
+                </div>
               </div>
 
               <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">

@@ -1,5 +1,4 @@
 import { Project, ExperienceItem, Skill, Certification } from './types';
-import fitnessMockupImg from './assets/images/fitness_app_mockup_1794385828289.jpg';
 import dormitoryApiImg from './assets/images/dormitory_api_docs_1794385830772.jpg';
 import portfolioWebImg from './assets/images/portfolio_web_preview_1794385829053.jpg';
 import pingpongGameImg from './assets/images/pingpong_game_preview_1794385827985.jpg';
@@ -9,12 +8,12 @@ import certDataAnalysisImg from './assets/images/cert_data_analysis_udacity.png'
 
 export const PERSONAL_INFO = {
   name: 'Raji Kumsa',
-  title: 'Backend & Android Developer',
-  headline: 'Backend & Android developer — C#/ASP.NET Core, Java/Firebase. Trilingual (English, Amharic, Afan Oromo). Open to junior roles in Addis Ababa or remote.',
+  title: 'Backend & Software Developer',
+  headline: 'Backend & Software developer — C#/ASP.NET Core, SQL Server, React & TypeScript. Trilingual (English, Amharic, Afan Oromo). Open to junior roles in Addis Ababa or remote.',
   email: 'rajakumsa38@gmail.com',
   phone: '+251 954846480',
   location: 'Addis Ababa, Ethiopia',
-  bio: 'CS Graduate specialized in C#/ASP.NET Core backend APIs and native Java/Firebase Android engineering. Focused on clean architecture, unit testing, and performant code.',
+  bio: 'CS Graduate specialized in C#/ASP.NET Core backend APIs, relational SQL databases, and React web engineering. Focused on clean architecture, unit testing, and performant code.',
   education: {
     degree: 'BSc. in Computer Science',
     institution: 'Arsi University',
@@ -47,25 +46,6 @@ export const PROJECTS_DATA: Project[] = [
       'Complete Swagger OpenAPI 3.0 specification with exportable Postman collection.'
     ],
     architecture: 'Clean Architecture with Repository & Unit of Work patterns separating domain entities, data context, and API controllers.'
-  },
-  {
-    id: 'fitness-app',
-    title: 'Fitness Mobile Application',
-    category: 'Mobile',
-    description: 'Native Android fitness tracking app with real-time Firebase sync, offline caching, and 3-language localization.',
-    fullDescription: 'Developed as a Final Year Capstone Project at Arsi University. Enables users to record workouts, track physical metrics, and access structured workout regimens. Built natively in Java for Android, it features Firebase Authentication, live metric listeners, and complete XML string localization for Ethiopia and international users.',
-    technologies: ['Java', 'Android SDK', 'Firebase Auth', 'Real-time DB', 'Offline SQLite', 'i18n'],
-    githubUrl: 'https://github.com/rajikumsa/Fitness',
-    liveDemoUrl: 'https://github.com/rajikumsa/Fitness/releases',
-    demoLabel: 'Releases & APK',
-    imageUrl: fitnessMockupImg,
-    features: [
-      'Trilingual UI localized into English, Amharic, and Afan Oromo.',
-      'Firebase Authentication and real-time database synchronization.',
-      'Local SQLite caching preserving user streaks without internet connection.',
-      'Workout log tracking sets, reps, weights, and progress history.'
-    ],
-    architecture: 'Model-View-Controller (MVC) on Android with background asynchronous UI threads and Firebase snapshot listeners.'
   },
   {
     id: 'raji-portfolio',
@@ -138,10 +118,10 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     location: 'Asella, Ethiopia',
     period: 'September 2024 – April 2025',
     description: [
-      'Engineered native Android fitness app with Java, Firebase real-time sync, and offline SQLite.',
+      'Architected the final-year software capstone with structured SQLite persistence and real-time cloud data synchronization.',
       'Implemented full 3-language localization in English, Amharic, and Afan Oromo.'
     ],
-    skillsApplied: ['Java (Android)', 'Firebase', 'SQLite', 'i18n Localization', 'Git']
+    skillsApplied: ['Java', 'SQLite', 'i18n Localization', 'System Design', 'Git']
   },
   {
     id: 'fira-studio',
@@ -225,14 +205,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ring: 'inner',
   },
   {
-    id: 'mobile',
-    category: 'Mobile',
-    short: 'Android',
-    items: ['Java', 'Android SDK', 'Firebase'],
-    accent: '#4ade80',
-    ring: 'inner',
-  },
-  {
     id: 'data-ai',
     category: 'Data & AI',
     short: 'Data',
@@ -270,7 +242,6 @@ export const SKILLS_DATA: Skill[] = [
   { name: 'C#, ASP.NET Core, REST APIs', category: 'technical', subCategory: 'Backend', iconName: 'CodeXml', level: 5, description: 'Backend services and REST APIs.' },
   { name: 'React, TypeScript, HTML/CSS/JS', category: 'technical', subCategory: 'Frontend', iconName: 'Globe', level: 4, description: 'Responsive web interfaces.' },
   { name: 'SQL Server, MySQL, DB Design', category: 'technical', subCategory: 'Databases', iconName: 'Database', level: 4, description: 'Relational databases.' },
-  { name: 'Java, Android SDK, Firebase', category: 'technical', subCategory: 'Mobile', iconName: 'Smartphone', level: 4, description: 'Native Android mobile apps.' },
   { name: 'Data Annotation, Cleaning, Excel, Analysis', category: 'technical', subCategory: 'Data & AI', iconName: 'Database', level: 4, description: 'Pivot Tables, VLOOKUP, Data Analysis.' },
   { name: 'Networking, Troubleshooting', category: 'technical', subCategory: 'IT & Support', iconName: 'Network', level: 4, description: 'Hardware & software support.' },
   { name: 'Photoshop, Premiere Pro, CapCut', category: 'soft', subCategory: 'Creative & Media', iconName: 'Film', level: 4, description: 'Graphics & video editing.' },

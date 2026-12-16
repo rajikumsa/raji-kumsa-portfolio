@@ -63,6 +63,10 @@ export default function TechOrbit() {
                   onFocus={() => setActiveId(group.id)}
                   onClick={() => setActiveId(group.id)}
                   className={`p-3.5 rounded-xl text-left border transition-colors duration-200 cursor-pointer ${
+                    index === SKILL_GROUPS.length - 1 && SKILL_GROUPS.length % 2 === 1
+                      ? 'sm:col-span-2'
+                      : ''
+                  } ${
                     isSelected
                       ? 'bg-[#101830] border-amber-400/70'
                       : 'bg-[#0b1020] border-white/[0.08] hover:border-white/25'
